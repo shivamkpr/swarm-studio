@@ -6,6 +6,8 @@ Swarm Studio gives the same job to a small team of AI agents and to a single age
 
 It runs on your own computer, needs no code and works with a free local model.
 
+**[Try the finished example online](https://shivamkpr.github.io/swarm-studio/#/run/sample)**. It takes a minute, and there's nothing to install.
+
 ![Two unlabeled results, a choice, then the reveal](docs/demo.gif)
 
 *The print studio, both results and all the figures here are invented. The example was written by hand, and no AI ran.*
@@ -113,7 +115,7 @@ All of this was measured while building this version, with invented jobs and not
 - **The verdict is hard to fool.** In a simulation of people with no real preference, 2.1% were ever told they clearly preferred one side within 40 comparisons. With a true 80% preference, 89% got a clear answer, after a median of 19 comparisons. Five comparisons are a hint, not proof.
 - **"Worth checking" is a hint too.** It only matches numbers. On 180 unseen sentences it pointed at 29 of the 90 wrong ones and 28 of the 90 right ones, so it can't tell you what's wrong. Fixing the causes of many false alarms has since brought that to 29 and 17 on the same sentences. What it can do is state a fact for you to check, such as "“50” isn't in your notes". One kind has held up: when a number came from a different note than the one cited, it was a real mistake all four times it came up unseen.
 
-`npm test` runs 49 tests. `npm run evaluate` prints today's scores for "worth checking", and `npm run evaluate -- --model=gemma4:e4b` marks the 80 checks with a model you have.
+`npm test` runs 50 tests. `npm run evaluate` prints today's scores for "worth checking", and `npm run evaluate -- --model=gemma4:e4b` marks the 80 checks with a model you have.
 
 **What this doesn't show:** that teams beat one agent, or that the app saves anyone time. It hasn't been tried by users yet.
 
@@ -123,7 +125,8 @@ All of this was measured while building this version, with invented jobs and not
 - Teams and runs are saved in `~/.swarm-studio` as plain files. They aren't encrypted, and runs include your notes. Your browser also keeps the job you're working on. **Delete every run** on the Record page removes the runs and that job.
 - With Ollama, your goal and notes stay on your computer. With Copilot CLI, your goal, notes and drafts go to GitHub Copilot under your account. The app asks before every run.
 - An exported team leaves out your goal and notes but keeps its lessons, so read those before you share it.
-- There's no tracking.
+- The online example is a plain page on GitHub Pages. It has no AI behind it, and nothing you type there is sent anywhere.
+- There's no tracking in the app.
 
 ## Limitations
 

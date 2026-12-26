@@ -62,6 +62,10 @@ export function say(text, tone = 'ok') {
 }
 export const complain = error => say(error.message, 'bad');
 
+export const link = (text, href, props) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', ...props }, text);
+// Where someone trying the online example can get the real thing.
+export const project = 'https://github.com/shivamkpr/swarm-studio#install-and-run';
+
 // Resolves true only when the main button is pressed.
 export function ask({ title, body, yes, no = 'Cancel', danger }) {
   return new Promise(resolve => {

@@ -1,9 +1,8 @@
 import { templates } from '../lib/templates.js';
-import { button, choices, clock, complain, el, field, keepFocus, plural } from './ui.js';
+import { button, choices, clock, complain, el, field, keepFocus, link, plural, project } from './ui.js';
 
 const ollamaHelp = 'https://docs.ollama.com/quickstart';
 const copilotHelp = 'https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli';
-const link = (text, href) => el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 
 // The AI choice stays folded away unless there is something to set up. Shared by the start page and the builder.
 export function aiChoice(app, onchange) {
@@ -65,7 +64,8 @@ export function startView(app) {
   }
   const refresh = () => keepFocus(page, () => {
     const none = app.demo || app.ai.runtime === 'none';
-    slot.replaceChildren(app.demo ? el('p', { class: 'note' }, 'This is the online example, so it can’t run AI. Download Swarm Studio to use your own.') : aiChoice(app, refresh));
+    slot.replaceChildren(app.demo ? el('p', { class: 'note' }, 'This is the online example, so it can’t run AI. For your own jobs, ', link('get Swarm Studio', project), '. It’s free and runs on your computer.') : aiChoice(app, refresh));
+    if (app.demo) return actions.replaceChildren(button('Try the finished example', () => { location.hash = '#/run/sample'; }, { class: 'primary' }), button('Look at the team builder', () => app.openTeam(blank(), brief)));
     actions.replaceChildren(...none ? [] : [button('Draft a team for me', draft, { class: 'primary', disabled: !progress.hidden })],
       button(none ? 'Build a team' : 'Build it myself', () => app.openTeam(blank(), brief), { class: none ? 'primary' : '' }));
   });

@@ -48,6 +48,7 @@ button:hover:not(:disabled) { background: #ebeee2; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 .primary { background: var(--green); border-color: var(--green); color: #fff; }
 .primary:hover:not(:disabled) { background: var(--green-deep); }
+a.primary { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; }
 .danger { background: var(--bad); border-color: var(--bad); color: #fff; }
 .danger:hover:not(:disabled) { background: #7f2919; }
 .quiet, .link { border-color: transparent; background: transparent; }

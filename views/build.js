@@ -1,7 +1,7 @@
 import { budget, lines, max, patterns, validateBrief, validateTeam } from '../lib/spec.js';
 import { aiChoice } from './start.js';
 import { teamMap } from './map.js';
-import { api, button, choices, complain, download, el, field, fileName, keepFocus, plural, say } from './ui.js';
+import { api, button, choices, complain, download, el, field, fileName, keepFocus, link, plural, project, say } from './ui.js';
 
 const runMinutes = { ollama: 30, copilot: 10 };
 
@@ -122,7 +122,7 @@ export function buildView(app) {
     const ai = app.demo ? 'none' : app.ai.runtime;
     keepFocus(desk, () => desk.replaceChildren(...[
       el('h2', null, 'The run'), teamMap({ team, compare: app.compare && ai !== 'none' }),
-      app.demo ? el('p', { class: 'note' }, 'The online example can’t run teams. Download Swarm Studio to use this one.') : aiChoice(app, drawDesk),
+      app.demo ? el('p', { class: 'note' }, 'The online example can’t run teams. To use this one, export it and ', link('get Swarm Studio', project), '.') : aiChoice(app, drawDesk),
       ai !== 'none' && el('label', { class: 'toggle' }, el('input', { type: 'checkbox', name: 'compare', checked: app.compare, onchange: e => { app.compare = e.target.checked; app.keep(); drawDesk(); } }),
         el('span', null, el('strong', null, 'Compare with one agent'), el('span', { class: 'hint' }, 'One agent gets the same notes, assignments, checks and lessons. You choose without knowing which is which.'))),
       ai !== 'none' && el('p', { class: 'estimate' }, 'Usually ' + usual + ' calls, never more than ' + most + '. Stops after ' + runMinutes[ai] + ' minutes.' + (ai === 'copilot' ? ' Each call may use credits.' : '')),

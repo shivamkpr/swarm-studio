@@ -206,6 +206,8 @@ try { await app.refresh(); }
 catch (error) {
   // Only a plain web host answers without the app behind it. A local error is shown as an error.
   app.demo = error instanceof Offline && error.hosted;
+  // There are no saved runs online, so there's no record to open.
+  if (app.demo) document.querySelector('nav a[href="#/record"]').hidden = true;
 }
 addEventListener('hashchange', route);
 await route();

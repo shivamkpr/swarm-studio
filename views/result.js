@@ -1,6 +1,6 @@
 import { lines, standards } from '../lib/spec.js';
 import { teamMap } from './map.js';
-import { api, ask, button, choices, clock, complain, download, el, field, fileName, plural, prose, say, when } from './ui.js';
+import { api, ask, button, choices, clock, complain, download, el, field, fileName, link, plural, project, prose, say, when } from './ui.js';
 
 const sideName = { team: 'The team', solo: 'One agent' };
 const heading = {
@@ -162,6 +162,9 @@ export function revealView(app, run, fresh) {
 }
 
 function tryIt(app, run) {
+  if (app.demo) return el('section', { class: 'panel' }, el('h2', null, 'Now try it on your own job'),
+    el('p', null, 'Swarm Studio is free and runs on your computer. With a real team you can ask for changes, keep lessons, and build a record of whether the team earns its extra cost.'),
+    el('div', { class: 'row' }, link('Get Swarm Studio', project, { class: 'primary' }), button('Look at this team', () => app.openTeam(run.team, run.brief, { example: true }))));
   return el('section', { class: 'panel' }, el('h2', null, 'Now try it on something real'),
     el('p', null, 'With a real team you can ask for changes, keep lessons, and build a record of whether the team earns its extra cost.'),
     el('div', { class: 'row' }, button('Open this team', () => app.openTeam(run.team, run.brief, { example: true }), { class: 'primary' }), el('a', { href: '#/' }, 'Describe my own job')));

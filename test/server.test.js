@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -47,6 +47,22 @@ async function open(t, { script, home, callLimit } = {}) {
   }
   return { api, finish, run, origin, folder, model, app, close };
 }
+
+test('every file the page needs is served, by a path that also works online from a subfolder', async t => {
+  const { origin } = await open(t), page = await (await fetch(origin + '/')).text();
+  const needs = [...page.matchAll(/(?:src|href)="(?!#)([^"]+)"/g)].map(m => m[1]), seen = new Set();
+  while (needs.length) {
+    const name = needs.pop();
+    if (seen.has(name)) continue;
+    seen.add(name);
+    assert.doesNotMatch(name, /^\/|^[a-z]+:/i, name + ' would look outside the subfolder');
+    const answer = await fetch(origin + '/' + name), text = await answer.text();
+    assert.equal(answer.status, 200, name);
+    assert.equal(text.replaceAll('\r\n', '\n'), (await readFile(new URL('../' + name, import.meta.url), 'utf8')).replaceAll('\r\n', '\n'));
+    if (name.endsWith('.js')) for (const [, path] of text.matchAll(/^import .* from '([^']+)';/gm)) needs.push(join(name, '..', path).replaceAll('\\', '/'));
+  }
+  assert.ok(seen.size > 9, [...seen].join());
+});
 
 test('a comparison stays blind until the user chooses, then shows who wrote what, once', async t => {
   const { api, run, model } = await open(t);
