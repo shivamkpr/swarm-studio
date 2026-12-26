@@ -145,3 +145,7 @@ All of this was measured while building this version, with invented jobs and not
 ## How AI helped build this
 
 I wrote the brief, set the limits and chose the direction. An AI coding agent, GitHub Copilot running Claude models, wrote most of the code, the tests and this README. Separate AI agents reviewed the code three times, and wrote and labeled the test sentences without seeing it.
+
+## License
+
+[MIT](LICENSE). You can use, change and share this code, as long as you keep the copyright notice.
