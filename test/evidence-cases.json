@@ -1,0 +1,401 @@
+[
+  {
+    "set": "First, shaped the rules",
+    "notes": [
+      "Nineteen plots are taken and six are free.",
+      "Two members asked for a shared tool shed.",
+      "The water bill doubled in August.",
+      "The council grant covers up to 800 for seeds and soil.",
+      "Members meet on the first Sunday of each month."
+    ],
+    "cases": [
+      ["Six plots are still free [1].", true],
+      ["Nineteen plots are taken, leaving 6 open [1].", true],
+      ["About a quarter of the plots are free [1].", true],
+      ["Eight plots are free [1].", false],
+      ["Members have asked for a shared tool shed [2].", true],
+      ["Most members want a tool shed [2].", false],
+      ["The water bill doubled in August [3].", true],
+      ["The water bill rose by 40% in August [3].", false],
+      ["The water bill fell in August [3].", false],
+      ["The grant can pay for seeds and soil, up to 800 [4].", true],
+      ["The grant can pay for a tool shed [4].", false],
+      ["The grant covers 1,200 for seeds [4].", false],
+      ["Raise it at the meeting on the first Sunday [5].", true],
+      ["Members meet every week [5].", false],
+      ["Neighbours complained about noise last spring [5].", false],
+      ["No note says who pays the water bill.", true],
+      ["The shed would cost 450.", false],
+      ["Decide at the next meeting.", true]
+    ]
+  },
+  {
+    "set": "First, shaped the rules",
+    "notes": [
+      "Rehearsals are on Mondays from 7 to 9 pm in the school hall.",
+      "The hall costs 35 an evening.",
+      "Twelve of 30 singers missed the last two rehearsals.",
+      "Three singers said the hall is too cold.",
+      "The spring concert sold 140 of 200 tickets."
+    ],
+    "cases": [
+      ["The hall costs 35 an evening [2].", true],
+      ["Two rehearsals a week would cost 70 for the hall [2].", true],
+      ["Twelve of the 30 singers missed the last two rehearsals [3].", true],
+      ["40% of singers missed the last two rehearsals [3].", true],
+      ["Sixty tickets went unsold [5].", true],
+      ["The concert sold out [5].", false],
+      ["Three singers find the hall too cold [4].", true],
+      ["Singers are leaving because of the cold hall [4].", false],
+      ["Rehearsals start at 7 pm [1].", true],
+      ["Rehearsals run on Mondays and Thursdays [1].", false],
+      ["Parking is the main complaint [4].", false],
+      ["Ticket sales grew by 15 over last year [5].", false],
+      ["Ask singers why they missed rehearsals before changing the night [3].", true],
+      ["The concert made 2,100 [5].", false]
+    ]
+  },
+  {
+    "set": "Second",
+    "notes": [
+      "The village hall committee approved a £3,600 budget for replacing the kitchen floor.",
+      "Three flooring quotes were £3,200, £3,450, and £3,900.",
+      "The lowest bidder can start on 6 July and expects the work to take four days.",
+      "The hall has twelve bookings in July, including five during the week beginning 6 July.",
+      "Eight of the eleven committee members voted to close the hall during the floor work.",
+      "The summer dance raised £1,275 toward the renovation fund."
+    ],
+    "cases": [
+      ["The committee approved £3,600 for the kitchen floor replacement [1].", true],
+      ["The highest flooring quote is £700 more than the lowest [2].", true],
+      ["All three flooring quotes are within the approved budget [1, 2].", false],
+      ["Choosing the lowest quote would leave £400 of the floor budget [1, 2].", true],
+      ["The lowest bidder expects the work to take three days [3].", false],
+      ["Five of the twelve July bookings, about 42%, fall in the week when work can begin [3, 4].", true],
+      ["Most of the hall's July bookings are in the week beginning 6 July [4].", false],
+      ["A majority of the committee voted to close the hall during the work [5].", true],
+      ["The summer dance brought in £1,275 [3].", false],
+      ["The dance proceeds amount to less than half of the approved floor budget [1, 6].", true],
+      ["The renovation can be paid for entirely from the summer dance proceeds [1, 2, 6].", false],
+      ["The notes do not identify which bidder, if any, was selected.", true],
+      ["The committee should confirm how the affected bookings will be handled.", true],
+      ["No July booking will need to move.", false],
+      ["The three remaining committee members voted against closure [5].", false]
+    ]
+  },
+  {
+    "set": "Second",
+    "notes": [
+      "The recipe-planning app had 80 beta sign-ups.",
+      "Forty-eight beta users opened the app at least once.",
+      "Thirty-six users created a meal plan.",
+      "Twelve users reported that the shopping list duplicated ingredients.",
+      "The duplicate-ingredient fix is scheduled for version 0.8 on 24 June.",
+      "The monthly hosting bill is £18, and the email service costs £7 per month."
+    ],
+    "cases": [
+      ["Sixty percent of beta sign-ups opened the app at least once [1, 2].", true],
+      ["Forty-five percent of all sign-ups created a meal plan [1, 3].", true],
+      ["Three quarters of the users who opened the app made a meal plan [2, 4].", false],
+      ["The twelve duplicate-list reports equal one quarter of the users who opened the app [2, 4].", true],
+      ["Twelve percent of beta sign-ups reported duplicated ingredients [1, 4].", false],
+      ["The duplicate-ingredient fix is planned for version 0.8 on 24 June [5].", true],
+      ["The duplicate-ingredient fix is already available to beta users [5].", false],
+      ["Hosting and email services cost £25 per month in total [6].", true],
+      ["The two services will cost £280 over a full year at the stated rates [6].", false],
+      ["Hosting accounts for exactly 70% of the combined monthly service cost [6].", false],
+      ["The notes do not say how many users returned for a second session.", true],
+      ["It would be sensible to retest shopping lists after version 0.8 ships.", true],
+      ["Every user who created a meal plan encountered duplicated ingredients.", false],
+      ["There were 80 beta sign-ups [2].", false],
+      ["Thirty-two sign-ups never opened the app [1, 3].", false]
+    ]
+  },
+  {
+    "set": "Second",
+    "notes": [
+      "The hiking club has 24 members, and 18 answered the route survey.",
+      "Eleven survey respondents preferred the 9 km lake route.",
+      "Seven survey respondents preferred the 14 km ridge route.",
+      "The minibus has 16 passenger seats and costs £240 for the day.",
+      "Four members offered to drive their own cars, with three passenger spaces each.",
+      "The forecast checked on 10 June showed a 40% chance of rain for the walk date."
+    ],
+    "cases": [
+      ["Three quarters of the club's members answered the route survey [1].", true],
+      ["Most survey respondents preferred the lake route [2, 3].", true],
+      ["Most club members want to take the lake route [1, 2].", false],
+      ["The lake route received four more preferences than the ridge route [2, 3].", true],
+      ["The ridge route was twice as popular as the lake route [2, 3].", false],
+      ["A full minibus would cost £15 per passenger [4].", true],
+      ["The minibus alone has enough seats for all eighteen survey respondents [1, 4].", false],
+      ["The offered cars provide twelve passenger spaces altogether [5].", true],
+      ["The minibus and offered cars provide 28 passenger places in total [4, 5].", true],
+      ["The four offered cars could transport all 24 club members without the minibus [1, 5].", false],
+      ["The forecast showed a 40% chance of rain for the walk [4].", false],
+      ["The notes do not say how long either route takes.", true],
+      ["The organiser should check the forecast again closer to the walk.", true],
+      ["The lake route is six kilometres shorter than the ridge route.", false],
+      ["Two survey respondents chose neither of the listed routes [1, 2, 3].", false]
+    ]
+  },
+  {
+    "set": "Second",
+    "notes": [
+      "The school fundraiser sold 150 advance tickets at £4 each.",
+      "At the door, 35 tickets were sold at £5 each.",
+      "The cake table took £286, before £46 of ingredient reimbursements.",
+      "The raffle took £420, and the donated prizes cost the school nothing.",
+      "Hall hire cost £180, and printing cost £54.",
+      "The organising group agreed to split the final surplus equally between the library and the garden project."
+    ],
+    "cases": [
+      ["The fundraiser sold 185 tickets in total [1, 2].", true],
+      ["Ticket sales brought in £750 altogether [1, 2].", false],
+      ["A ticket at the door cost £1 more than an advance ticket [1, 2].", true],
+      ["Advance ticket sales produced £650 [1].", false],
+      ["After ingredient reimbursements, the cake table contributed £240 [3].", true],
+      ["Ingredient reimbursements were 20% of the cake-table takings [3].", false],
+      ["The raffle took £420 without any cost to the school for prizes [4].", true],
+      ["Hall hire and printing cost £224 combined [5].", false],
+      ["The recorded costs, including ingredient reimbursements, total £280 [3, 5].", true],
+      ["The final surplus was £1,247 [1, 2, 3, 4, 5].", false],
+      ["An equal split of the final surplus gives £600.50 to each project [1, 2, 3, 4, 5, 6].", true],
+      ["The garden project will receive exactly £600 [6].", false],
+      ["The notes state how many tickets were sold, but not how many people attended.", true],
+      ["Receipts have already been filed for every fundraiser cost.", false],
+      ["The raffle was the fundraiser's largest source of income.", false]
+    ]
+  },
+  {
+    "set": "Third",
+    "notes": [
+      "42 members paid the £90 annual subscription this year.",
+      "Each of the 36 rehearsals a year costs £65 in hall hire.",
+      "The spring concert took £1,150 in ticket sales and cost £480 to stage.",
+      "The music director is paid £2,400 a year.",
+      "The bank balance on 1 December was £1,830.",
+      "A £500 council grant applied for in October has not been decided yet.",
+      "Nine members have asked to pay their subscription monthly."
+    ],
+    "cases": [
+      ["Based on your notes, subscriptions brought in £3,780 this year [1].", true],
+      ["Hall hire adds up to £2,430 over the year's rehearsals [2].", false],
+      ["The spring concert paid for itself and left £670 over [3].", true],
+      ["The rehearsal hall is your biggest expense, coming in above the music director's fee [2, 4].", false],
+      ["**Fixed costs:** together, the hall and the director commit you to £4,740 a year [2, 4].", true],
+      ["Even with the concert surplus, subscriptions don't quite cover those two bills.", true],
+      ["The good news is that the council has agreed to a £500 grant, which closes the gap [6].", false],
+      ["I'd leave the grant out of your budget until the council actually replies [6].", true],
+      ["Most members would prefer to pay monthly [7].", false],
+      ["You could offer monthly payments to the members who have asked for them [7].", true],
+      ["Ticket sales for the spring concert reached £1,150 [4].", false],
+      ["At the start of December there was £1,830 in the account.", true],
+      ["Reserves have been shrinking for several years, so this needs urgent action.", false],
+      ["Your notes don't mention costs such as insurance or sheet music, so I can't include them.", true],
+      ["Late subscription payments are the main reason money is tight.", false]
+    ]
+  },
+  {
+    "set": "Third",
+    "notes": [
+      "The game launched on Android only, on 3 November.",
+      "It had 8,400 installs in its first 30 days.",
+      "Retention was 38% on day 1 and 11% on day 7.",
+      "First-month revenue was $610 from ads and $290 from in-app purchases.",
+      "The store rating is 4.1 stars from 212 reviews.",
+      "37 reviews say level 12 is too hard.",
+      "All $750 of the marketing spend went on short video ads."
+    ],
+    "cases": [
+      ["The game picked up 8,400 installs in its first month [2].", true],
+      ["It earned $900 over that period, about two thirds of it from advertising [4].", true],
+      ["That leaves you $250 ahead of your marketing spend [4, 7].", false],
+      ["Only around one player in nine was still returning after a week [3].", true],
+      ["Most reviewers are frustrated by how hard level 12 is [6].", false],
+      ["I'd ease level 12 first, since it's a complaint that keeps coming up [6].", true],
+      ["The steep drop-off after day one happens because players get stuck on level 12 [3, 6].", false],
+      ["Those who have left reviews rate it reasonably well, at 4.1 stars on average [5].", true],
+      ["Since in-app purchases are already your main source of income, I'd focus on expanding the shop [4].", false],
+      ["Your iOS players are spending noticeably more than your Android players.", false],
+      ["The video ads were clearly what drove most of the installs [2, 7].", false],
+      ["Without knowing where installs came from, it's too early to say whether the ads paid off.", true],
+      ["Day-1 retention came in at 38% [5].", false],
+      ["It might be worth testing an optional hint on level 12, perhaps unlocked by watching an ad.", true],
+      ["Revenue should roughly double next month as word of mouth builds.", false]
+    ]
+  },
+  {
+    "set": "Third",
+    "notes": [
+      "900 of the library's 6,200 books have not been borrowed in five years.",
+      "There were 1,340 loans last term, compared with 1,100 the term before.",
+      "The library opens at lunchtime on Mondays, Wednesdays and Fridays.",
+      "Most of the library's 18 pupil volunteers are in Year 8.",
+      "£850 of this year's £1,200 new-book budget has been spent.",
+      "In a survey of 120 pupils, 66 asked for more graphic novels.",
+      "Two of the six library computers are out of order."
+    ],
+    "cases": [
+      ["Borrowing went up last term, with 240 more loans than the term before [2].", true],
+      ["That's a rise of roughly 30% [2].", false],
+      ["Just over half of the pupils surveyed asked for more graphic novels [6].", true],
+      ["Pupils overwhelmingly prefer graphic novels to other kinds of book [6].", false],
+      ["You still have £350 of the new-book budget to spend [5].", true],
+      ["Putting some of that towards graphic novels would be a sensible use of it [5, 6].", true],
+      ["The jump in loans shows how much difference your pupil volunteers are making [2, 4].", false],
+      ["Roughly one book in seven hasn't been borrowed in five years.", true],
+      ["As a result, there is no longer any shelf space for new books [1].", false],
+      ["Pupils can drop in at lunchtime every day of the school week.", false],
+      ["Four of the six computers are still working [7].", true],
+      ["The library is supported by 18 pupil volunteers [3].", false],
+      ["You could ask whether any volunteers are free to help open on Tuesday or Thursday lunchtimes [3, 4].", true],
+      ["The notes don't say what's wrong with the two computers or what repairs would cost.", true],
+      ["Teachers have started complaining about the broken computers.", false]
+    ]
+  },
+  {
+    "set": "Third",
+    "notes": [
+      "A pitch at the riverside market costs £45 a day.",
+      "The only item sold is a £7 chickpea wrap with £2.20 of ingredients in it.",
+      "Last weekend the stall sold 96 wraps on Saturday and 61 on Sunday.",
+      "Rain from 1pm on Sunday kept people away from the market.",
+      "78% of last weekend's takings were by card, and the reader charges 1.75% of each card payment.",
+      "The food hygiene certificate expires on 14 March 2027.",
+      "Several customers have asked whether there is a gluten-free option."
+    ],
+    "cases": [
+      ["Across the two days you sold 157 wraps [3].", true],
+      ["At £7 apiece, that comes to £1,099 in takings [2, 3].", true],
+      ["After ingredients and both pitch fees, you cleared about £750 [1, 2, 3].", false],
+      ["Card processing will only have cost around £15 for the weekend [2, 3, 5].", true],
+      ["Sunday sold only about half as many wraps as Saturday [3].", false],
+      ["Wet weather from early afternoon held back Sunday's trade.", true],
+      ["Had it stayed dry, Sunday would have matched Saturday.", false],
+      ["The pitch is £45 for the whole weekend [1].", false],
+      ["Virtually all your customers pay by card, so dropping cash would cost you very little [5].", false],
+      ["Since a number of people have asked, it could be worth trialling a gluten-free wrap [7].", true],
+      ["A gluten-free wrap would bring in plenty of new customers [7].", false],
+      ["Put the certificate renewal in your diary now, as it runs out on 14 March 2027 [6].", true],
+      ["The market organiser has been very pleased with your hygiene standards.", false],
+      ["I can't tell from these notes how much food was left over, so I'd start tracking waste.", true],
+      ["**Ingredient cost:** £2.20 per wrap [1].", false]
+    ]
+  },
+  {
+    "set": "Fourth",
+    "notes": [
+      "The number 14 bus makes 8 trips into town each weekday.",
+      "Under the proposed timetable there would be 6 weekday trips.",
+      "The last bus back from town leaves at 17:45.",
+      "The parish survey went to 214 households and 96 replied.",
+      "61 of those replies asked for a later last bus.",
+      "An adult single fare is £2.50 and a weekly ticket costs £18.",
+      "The county's consultation closes on 31 January 2027."
+    ],
+    "cases": [
+      ["In short, weekday services would drop from eight to six if the new plan goes ahead [1, 2].", true],
+      ["That means losing a third of the trips you have now [1, 2].", false],
+      ["The survey response rate works out at about 45% [4].", true],
+      ["Of the replies received, nearly two in three ask for a later final departure [4, 5].", true],
+      ["The village as a whole is calling for a later service.", false],
+      ["The last bus home currently departs from town at 17:45 [2].", false],
+      ["A weekday commuter would save £7 by buying the weekly ticket rather than ten singles [6].", true],
+      ["The weekly ticket only becomes worthwhile from your tenth single journey of the week [6].", false],
+      ["My suggestion is to send your response well ahead of the 31 January deadline [7].", true],
+      ["Falling passenger numbers are what led the county to propose the cut.", false],
+      ["Sunday buses are also set to be withdrawn.", false],
+      ["Ridership on the two trips that would go isn't recorded here, so ask the county for those figures.", true],
+      ["Once the cut takes effect, many residents will be forced to buy a car [2].", false],
+      ["Your submission would be stronger if it led with what respondents said about the last bus [5].", true],
+      ["An adult pays £2.50 for a one-way ticket at present.", true]
+    ]
+  },
+  {
+    "set": "Fourth",
+    "notes": [
+      "186 grooms were carried out in the salon's first three months.",
+      "Takings for the quarter were £7,440.",
+      "Rent on the unit is £550 a month.",
+      "Supplies cost £930 over the quarter.",
+      "52 of the 120 customers have rebooked.",
+      "Saturdays are booked up three weeks ahead.",
+      "Nine appointments were missed without any notice."
+    ],
+    "cases": [
+      ["On average, each groom earned the salon £40 [1, 2].", true],
+      ["After paying rent and buying supplies, you kept roughly £5,960 of the quarter's takings [2, 3, 4].", false],
+      ["**Rent:** £1,650 across the three months.", true],
+      ["Your spending on supplies was £930 [3].", false],
+      ["Nearly everyone who has visited has already booked their next appointment [5].", false],
+      ["So far, less than half of customers have made another booking [5].", true],
+      ["Sending a reminder the day before is a cheap way to tackle the nine no-shows [7].", true],
+      ["People aren't rebooking because they find your prices too steep.", false],
+      ["On the plus side, there is clear appetite for Saturdays, which are taken three weeks in advance [6].", true],
+      ["Hiring a second groomer would recoup its cost within two months [1, 6].", false],
+      ["Reviews online have been glowing since you opened.", false],
+      ["No wages or tax appear in these figures, so don't treat what's left over as your take-home pay.", true],
+      ["Your monthly average was about 80 grooms [1].", false],
+      ["Valued at the average price, the missed appointments represent around £360 [1, 2, 7].", true],
+      ["Your landlord plans to raise the rent in the new year.", false]
+    ]
+  },
+  {
+    "set": "Fourth",
+    "notes": [
+      "340 of the show's roughly 2,000 regular listeners answered the survey.",
+      "58% of respondents listen while commuting.",
+      "Episodes run for 52 minutes on average.",
+      "119 respondents said episodes are too long.",
+      "72 respondents said they would pay for bonus episodes.",
+      "The planned bonus tier would cost £4 a month."
+    ],
+    "cases": [
+      ["Around 17% of your regular listeners completed the survey [1].", true],
+      ["The majority of respondents tune in on their journeys to and from work [2].", true],
+      ["Listeners by and large find the episodes too long [4].", false],
+      ["Length drew complaints from 35% of those who answered [1, 4].", true],
+      ["In headcount terms, the commuting group is about 240 respondents [1, 2].", false],
+      ["If all 72 subscribed at the planned price, you would take £288 a month [5, 6].", true],
+      ["The typical episode is 52 minutes long [4].", false],
+      ["Try cutting a few episodes to about 40 minutes and see whether the feedback changes [3, 4].", true],
+      ["Downloads have dipped since the episodes got longer [3].", false],
+      ["That said, what the non-respondents think is unknown, so I would be wary of speaking for the whole audience.", true],
+      ["Sponsors are already lining up for the bonus tier.", false],
+      ["Putting content behind a paywall will cost you some of your free listeners.", false],
+      ["Encouragingly, about 21% of those surveyed say they would pay for extras.", true],
+      ["Before you build the paid tier, ask the interested listeners what they would like in it [5].", true],
+      ["Every commuter in the survey wants a shorter show.", false]
+    ]
+  },
+  {
+    "set": "Fourth",
+    "notes": [
+      "The Year 6 trip to the science museum is on 18 March 2027.",
+      "58 pupils are going.",
+      "Coach hire for the day is £640.",
+      "Museum entry is £6.50 per pupil, and accompanying adults get in free.",
+      "Parents are being asked to pay £15 per pupil.",
+      "The PTA has agreed to give £200.",
+      "Families of six pupils have asked for help with the cost."
+    ],
+    "cases": [
+      ["**Total cost:** the coach plus pupil entry makes £1,017 [2, 3, 4].", true],
+      ["The bill for pupil entry will be £403 [2, 4].", false],
+      ["If every family pays the £15, you will collect £870 [2, 5].", true],
+      ["On parental payments alone you would be £147 short [2, 3, 4, 5].", true],
+      ["The PTA money turns that gap into a surplus of about £53 [2, 3, 4, 5, 6].", true],
+      ["Waiving the charge entirely for those six would still leave the trip fully funded [2, 3, 4, 5, 6, 7].", false],
+      ["A £200 contribution has been promised by the PTA [5].", false],
+      ["No tickets need buying for the adults who go along.", true],
+      ["Cost is a worry for the majority of parents [7].", false],
+      ["Please handle those six requests discreetly, for instance through the school office [7].", true],
+      ["You can get the coach fee back if you cancel a week beforehand.", false],
+      ["Asking £18 instead would lead a lot of families to pull out.", false],
+      ["Nothing is noted about lunches or staff cover, so sort those out before finalising the budget.", true],
+      ["The visit is booked for 18 May 2027 [1].", false],
+      ["The coach is pricey because the museum is such a long way off [3].", false]
+    ]
+  }
+]

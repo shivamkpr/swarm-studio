@@ -1,0 +1,92 @@
+[
+  {
+    "goal": "Choose one venue for the parents' group day trip and give a workable plan.",
+    "notes": [
+      "The £700 trip budget covers transport and entry for 30 children and two adult volunteers.",
+      "Riverside Farm charges £420 for the coach and £8 per child, with adults free.",
+      "The Science Centre charges £360 for the coach and £11 per child, with two adults free and additional adults costing £12.",
+      "Riverside Farm has step-free paths but its animal-barn ramp is closed until August, while the Science Centre is fully step-free.",
+      "The Science Centre requires final numbers by 25 June.",
+      "Six of the eight parents who replied preferred Riverside Farm."
+    ],
+    "criteria": ["Recommends exactly one venue", "Keeps the stated total within £700", "Addresses the step-free access requirement", "Gives a dated next action"],
+    "results": [
+      { "met": [true, true, true, true], "text": "Choose the Science Centre for the group trip.\n\n- For 30 children, the coach and entry charges total £690, leaving £10 within the £700 budget; the two volunteers attend free [1, 3].\n- The Centre is fully step-free, unlike the farm's animal barn while its ramp remains closed [4].\n- The trip coordinator should send the final count of 30 children and two adults by 25 June [5].\n- Any additional adult should be approved before booking because each extra place adds £12 [3]." },
+      { "met": [true, false, false, false], "text": "Choose Riverside Farm and include simple craft supplies in the package.\n\n- The coach and entry charges are £660 for 30 children [1, 2].\n- Add £45 for paper, crayons, and name labels, making the planned total £705.\n- The farm also matches the preference expressed by six of the eight parents who replied [6].\n- Ask the treasurer to reserve the farm once the attendance list looks stable, then tell families what to bring." },
+      { "met": [false, false, true, false], "text": "Keep Riverside Farm as the first choice and the Science Centre as a backup reservation.\n\n- Set aside £720 so both options can remain open while the group decides.\n- The farm paths are step-free, but the animal-barn ramp is unavailable until August [4].\n- The Science Centre is fully step-free and therefore covers the access need without excluding the barn activity [4].\n- Make the final venue choice after families respond to an accessibility update; no booking date needs to be fixed yet." },
+      { "met": [true, false, false, false], "text": "Choose the Science Centre with a printed activity pack for every child.\n\n- The standard coach and entry total is £690 for the group [1, 3].\n- Add £20 for printing and pencils, bringing the recommendation to £710.\n- This gives the children something structured to complete during quieter parts of the visit.\n- The treasurer can make the booking after checking that the extra materials are acceptable, and families can receive details afterwards." }
+    ]
+  },
+  {
+    "goal": "Choose one audio fix for the podcast before the next episode is published.",
+    "notes": [
+      "Of 25 listener complaints, 18 said voices were too quiet, five mentioned the long introduction, and two mentioned background hum.",
+      "The current recordings peak at -18 dBFS, while the preferred range is -12 to -6 dBFS.",
+      "The £60 fix budget covers the £28 compressor plugin but not the £95 USB microphone.",
+      "A compressor test raised dialogue by 5 dB without increasing the background hum.",
+      "The host has 90 minutes to edit on Thursday evening, and the episode is published on Saturday.",
+      "Shortening the introduction would cost nothing."
+    ],
+    "criteria": ["Recommends exactly one fix", "Targets the most reported listener complaint", "Stays within the £60 budget", "Includes a test before release"],
+    "results": [
+      { "met": [true, true, true, true], "text": "Use the £28 compressor plugin for the next episode.\n\n- Quiet voices account for 18 of the 25 complaints, so dialogue level is the clearest priority [1].\n- The plugin is within the £60 budget and its trial raised speech by 5 dB without adding hum [3, 4].\n- Install it during Thursday's editing session, then compare an untreated minute with the processed version on headphones [5].\n- Check the exported peak level and listen once more before the Saturday release." },
+      { "met": [false, true, false, false], "text": "Buy the USB microphone and shorten the introduction for the next episode.\n\n- The microphone is the main response to the 18 complaints about voices being too quiet [1].\n- Trimming the introduction also addresses the five listeners who mentioned its length [1, 6].\n- The microphone costs £95, while the introduction edit has no purchase cost [3, 6].\n- Make both changes during the available editing window and use the revised recording as the published version." },
+      { "met": [true, false, true, false], "text": "Shorten the introduction and leave the recording chain unchanged.\n\n- Five listeners specifically raised the length of the opening, so removing part of it answers a documented concern [1].\n- The edit costs nothing and therefore stays comfortably inside the £60 allowance [6].\n- Use Thursday's 90-minute editing window to cut the music and spoken setup to a quicker opening [5].\n- Export the episode after the edit and publish that version on Saturday without changing the dialogue processing." },
+      { "met": [false, false, false, true], "text": "Do not choose a permanent fix yet; run one more hum-focused test first.\n\n- Use Thursday's editing window to record a quiet-room sample and compare it with the existing background noise [5].\n- Concentrate on the two complaints about hum rather than changing dialogue level or introduction length [1].\n- Listen on headphones and speakers, write down whether the hum is repeatable, and finish the comparison before Saturday.\n- Decide what to buy or edit only after those test results are available." }
+    ]
+  },
+  {
+    "goal": "Choose one café-hours change for a four-week trial.",
+    "notes": [
+      "The café currently opens at 8am on weekdays and closes at 3pm on Saturdays.",
+      "Sales from 7am to 8am are projected at £42 per hour, compared with £96 per hour from 8am to 11am.",
+      "Two staff members cost £38 per hour in total.",
+      "The owner can cover one extra hour alone on Tuesdays but cannot cover extra hours on other weekdays.",
+      "Saturday sales from 3pm to 5pm are projected at £30 per hour.",
+      "In the customer poll, 22 people requested earlier weekday opening and nine requested later Saturday closing."
+    ],
+    "criteria": ["Recommends exactly one schedule change", "Compares expected sales with staffing cost", "Reflects the stronger customer preference", "Defines a four-week success measure"],
+    "results": [
+      { "met": [true, true, true, true], "text": "Trial a 7am Tuesday opening for four weeks.\n\n- Earlier weekday opening received 22 requests, compared with nine for later Saturday hours [6].\n- The extra hour is projected to bring in £42 against the usual two-person staffing cost of £38 [2, 3].\n- Tuesday is workable because the owner can cover that hour alone without extending the other weekday rotas [4].\n- Continue after four weeks only if average sales in the extra hour exceed £38 and at least six transactions occur each Tuesday." },
+      { "met": [true, true, false, false], "text": "Extend Saturday closing from 3pm to 5pm.\n\n- This is one clear change that customers can understand and staff can promote on the counter sign [1].\n- Expected sales are £30 per hour during the extension, while two staff cost £38 per hour [3, 5].\n- Nine customers asked for later Saturday opening, so the change responds directly to that part of the poll [6].\n- Run the later close as a straightforward service improvement and review it informally once staff have seen how busy it feels." },
+      { "met": [false, false, true, false], "text": "Open at 7am every weekday and also stay open until 5pm on Saturdays.\n\n- The poll shows that earlier weekday access has the larger audience, with 22 requests compared with nine for later Saturdays [6].\n- Announce both changes together so customers see a meaningful expansion rather than a minor adjustment.\n- Ask the existing team to rearrange the rota around the new morning and weekend hours.\n- Keep the expanded timetable in place and review general customer comments before making any further changes." },
+      { "met": [false, false, true, false], "text": "Keep the current hours for now rather than starting a trial.\n\n- The clearest signal in the poll is demand for an earlier weekday opening: 22 people requested it, versus nine who wanted a later Saturday close [6].\n- Put a short question at the till asking which weekday customers would actually use before 8am.\n- Gather a larger set of comments before committing staff or changing the door sign.\n- Revisit the decision once the extra feedback is available, without setting a sales target or a trial period yet." }
+    ]
+  },
+  {
+    "goal": "Choose the flat's broadband arrangement for the next three months.",
+    "notes": [
+      "The current 100 Mbps plan costs £34 per month and has a £60 exit fee if cancelled before 1 September.",
+      "Plan A provides 150 Mbps for £36 per month with a free router and no setup fee.",
+      "Plan B provides 500 Mbps for £44 per month and has a £25 setup fee.",
+      "Three flatmates stream video, and only one works from home for two days each week.",
+      "There were two outages totalling 45 minutes last month, and their cause is unknown.",
+      "The flatmates set a recurring broadband budget cap of £40 per month."
+    ],
+    "criteria": ["Selects exactly one plan or staying put", "Keeps recurring cost at or below £40", "Accounts for the early exit fee", "Acknowledges the outage cause is unknown"],
+    "results": [
+      { "met": [true, true, true, true], "text": "Stay on the current broadband plan until 1 September.\n\n- The existing service costs £34 per month, which remains below the £40 recurring cap [1, 6].\n- Waiting avoids the £60 fee charged for cancelling before 1 September [1].\n- The two recent outages lasted 45 minutes in total, but the notes do not establish what caused them [5].\n- Review Plan A after the fee-free date, using another two months of outage records rather than assuming extra speed will solve the problem." },
+      { "met": [true, true, false, false], "text": "Switch to Plan A immediately.\n\n- Its £36 monthly charge is within the flatmates' £40 recurring limit [2, 6].\n- The move raises speed from 100 Mbps to 150 Mbps and includes a free router with no setup charge [1, 2].\n- The new router should eliminate the two outages recorded last month and make streaming more stable [5].\n- One flatmate can place the order, while the others note the activation date and connect their devices when the router arrives." },
+      { "met": [false, false, false, true], "text": "Leave both Plan A and Plan B on the shortlist for a flatmate vote.\n\n- Plan A costs £36 each month, while Plan B costs £44 plus setup [2, 3].\n- The group can decide whether the higher speed is worth exceeding the stated £40 recurring cap [3, 6].\n- Do not assume either package will fix reliability: the cause of last month's 45 minutes of outages is unknown [5].\n- Hold a quick vote and order whichever option receives two votes, without changing the decision for other contract charges." },
+      { "met": [true, false, false, false], "text": "Move to Plan B now for the largest speed increase.\n\n- The 500 Mbps service gives the three streaming flatmates much more headroom than the current 100 Mbps plan [1, 3, 4].\n- Its recurring charge is £44 per month, with a further £25 setup fee [3].\n- The added capacity will prevent a repeat of last month's two outages and remove the reliability concern [5].\n- Place the order this week and treat the higher monthly payment as worthwhile for smoother video and home working." }
+    ]
+  },
+  {
+    "goal": "Choose one washing machine that fits the alcove and purchase plan.",
+    "notes": [
+      "The washing-machine alcove is at most 60 cm wide and 58 cm deep.",
+      "The Birch machine costs £429, measures 59.5 cm by 57 cm, holds 8 kg, and includes delivery on 2 July.",
+      "The Cove machine costs £399, measures 60 cm by 60 cm, holds 9 kg, and has a £25 delivery charge.",
+      "The Dune machine costs £469, measures 59.5 cm by 56 cm, holds 8 kg, includes delivery, and has a five-year warranty.",
+      "The total budget is £460, including delivery and removal of the old machine.",
+      "Collection of the old machine costs £20 with any of the three models."
+    ],
+    "criteria": ["Recommends exactly one listed machine", "Fits both alcove dimensions", "Keeps full cost within £460", "States a delivery date"],
+    "results": [
+      { "met": [true, true, true, true], "text": "Choose the Birch washing machine and book its 2 July delivery.\n\n- Its 59.5 cm width and 57 cm depth fit within the 60 cm by 58 cm alcove [1, 2].\n- The machine is £429 with delivery included, and the £20 old-machine collection brings the full spend to £449 [2, 6].\n- That leaves £11 within the £460 total limit [5].\n- Confirm the order with the 2 July slot and clear the alcove before the delivery team arrives." },
+      { "met": [true, false, true, false], "text": "Choose the Cove washing machine for its larger 9 kg drum.\n\n- The machine is 60 cm wide and 60 cm deep, against an alcove measuring no more than 60 cm by 58 cm [1, 3].\n- Its £399 price, £25 delivery, and £20 old-machine collection total £444 [3, 6].\n- The full amount is £16 below the £460 budget [5].\n- Place the order once the kitchen is cleared and ask the retailer to confirm when a delivery slot becomes available." },
+      { "met": [false, false, true, false], "text": "Keep either the Birch or the Cove as the purchase choice.\n\n- Birch costs £449 including old-machine collection, while Cove costs £444 including delivery and collection [2, 3, 6].\n- Either total remains below the £460 ceiling [5].\n- Birch fits the stated depth, but Cove extends to 60 cm deep against the 58 cm limit [1, 2, 3].\n- Decide between the smaller fit and the larger drum after comparing the controls, then request whatever delivery slot is offered." },
+      { "met": [true, true, false, false], "text": "Choose the Dune washing machine for its longer warranty.\n\n- At 59.5 cm wide and 56 cm deep, it fits both limits of the alcove [1, 4].\n- The machine price is £469 and delivery is included [4].\n- Adding the £20 old-machine collection makes the complete purchase £489, which provides the machine and removal in one transaction [6].\n- The five-year warranty offers useful protection, so place the order after confirming that the controls and 8 kg drum suit the household." }
+    ]
+  }
+]
