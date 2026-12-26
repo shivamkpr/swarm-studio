@@ -1,0 +1,13 @@
+{
+  "name": "swarm-studio",
+  "version": "0.2.0",
+  "description": "Find out whether a job needs a team of AI agents or just one. Local, no-code, no dependencies.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "evaluate": "node test/evaluate.js"
+  }
+}
