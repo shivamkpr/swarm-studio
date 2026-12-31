@@ -6,6 +6,8 @@ Swarm Studio gives the same job to a small team of AI agents and to a single age
 
 It runs on your own computer, needs no code and works with a free local model.
 
+On 15 invented jobs with a small local model, one agent's result was picked nine times, the team's four times and neither twice. Another AI made those picks without knowing who wrote what, so take them as a reason to try your own jobs, not as the answer. [More about the tests](#how-it-was-tested).
+
 **[Try the finished example online](https://shivamkpr.github.io/swarm-studio/#/run/sample)**. It takes a minute, and there's nothing to install.
 
 ![Two unlabeled results, a choice, then the reveal](docs/demo.gif)
@@ -48,16 +50,16 @@ Open http://127.0.0.1:4317. The finished example works straight away. To run you
 
 | AI | Cost | Where your notes go | Setup |
 | --- | --- | --- | --- |
-| [Ollama](https://docs.ollama.com/quickstart) | Free | Nowhere. The model runs on your computer | Install it, then run `ollama pull gemma4:e4b` (6.6 GB) or `ollama pull qwen3.5:4b` (3.3 GB, less careful) |
+| [Ollama](https://docs.ollama.com/quickstart) | Free | Nowhere. The model runs on your computer | Install it, then run `ollama pull gemma4:e4b` (6.6 GB). If that's too big for your computer, `ollama pull qwen3.5:4b` (3.3 GB) is slower and less careful |
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli) | May use credits | To GitHub Copilot | Install it and sign in. Not retested since version 0.1 |
 
 ## Your first five minutes
 
 1. Choose **Try a finished example**. Read both results, pick one, then see who wrote it.
 2. Go back to the first page. Describe a job in a sentence, and add what the AI should know, one fact per line.
-3. Choose **Draft a team for me**. You get two to four specialists, a way of working and a list of checks for a good result. Change anything you like, or start from one of the four templates instead.
-4. Choose **Run both**. With a small model on a laptop, allow two or three minutes.
-5. Pick the better result and see who wrote it. Then ask for a change, or write a lesson for every later run to follow.
+3. Choose **Draft a team for me**. You get two to four specialists, a way of working and a list of checks for a good result. Change anything you like, or start from one of the five templates instead. One of them writes things to send, such as an email, a letter or a post.
+4. Choose **Run both**. With gemma4:e4b on a laptop, allow two to four minutes. Once you know what works for a kind of job, you can run only the team or only one agent.
+5. Pick the better result and see who wrote it. Then copy it, ask for a change, or write a lesson for every later run to follow. **Copy** leaves out the note numbers.
 
 ![Choosing between two results](docs/choose.png)
 
@@ -67,8 +69,8 @@ Open http://127.0.0.1:4317. The finished example works straight away. To run you
 flowchart LR
   J["Your goal, notes and checks"] --> T["Team: specialists, then an editor"]
   J --> S["One agent, same material"]
-  T --> A["AI check, then one fix at most"]
-  S --> B["AI check, then one fix at most"]
+  T --> A["AI checks, then one fix at most"]
+  S --> B["AI checks, then one fix at most"]
   A --> H["Two results, no names, random order"]
   B --> H
   H --> Y["You choose, then see who wrote it"]
@@ -85,10 +87,13 @@ The decisions that matter most:
 - **One agent gets a fair chance.** It receives the same notes, assignments, checks and lessons as the team. Otherwise the team could win just by having better instructions.
 - **The choice is blind.** The order is drawn after both have finished. Until you choose, the browser isn't sent the names, the costs or the AI's own marks. The app also looks for results that give themselves away, with a line such as "the Skeptic warned". The AI check asks for one rewrite. If the result still does it, the comparison doesn't count towards the record.
 - **Checks come first.** You write down what a good result looks like before you see one.
+- **You say what kind of result you want.** An answer or a plan opens with the answer and shows which note each fact came from. Something to send reads like an email or a post. With one wording for both, the small model wrote most of its decisions as letters.
+- **Made-up facts are looked for.** A second AI check looks up every sentence in your notes. In something to send, the editor takes out what isn't there, because someone else will read it. In an answer it's only pointed out, after you've chosen, because the check can mistake a new suggestion for a made-up fact.
+- **Gaps stay visible.** When your notes don't say who does something, the AI is told to write [who?] instead of making up a person. The app lists every gap as something to fill in.
 - **One failure doesn't sink a run.** If a specialist doesn't finish, the editor carries on without them, and the result says so.
 - **Agents only write.** They have no tools, so they can't send, buy or publish anything.
 
-It's about 2,100 lines of JavaScript with no dependencies. Start with `lib/engine.js`, which runs a job, and `lib/prompts.js`, which holds every instruction sent to a model.
+It's about 2,450 lines of JavaScript with no dependencies. Start with `lib/engine.js`, which runs a job, and `lib/prompts.js`, which holds every instruction sent to a model.
 
 ## The loop
 
@@ -97,8 +102,8 @@ It's about 2,100 lines of JavaScript with no dependencies. Start with `lib/engin
 | Goal | You write the job, the facts and the checks | 1 to 5 checks |
 | Plan | You, a template or the AI draft the team | Nothing runs until you say so |
 | Execute | The team and the single agent work from the same material | The most calls a run can make is shown before it starts. It stops after 30 minutes with Ollama or 10 with Copilot |
-| Verify | Each reply is checked for its format and for citations to notes that don't exist | One retry per step |
-| Evaluate | An AI marks the checks and lessons, then you choose blind | One fix, kept only if a second AI check scores it higher or it removes a giveaway |
+| Verify | Each reply is checked for its format and for citations to notes that don't exist | One retry per step. If Ollama drops a request, it's sent again up to twice |
+| Evaluate | An AI marks the checks and lessons and looks up the facts in your notes, then you choose blind | The first 40 sentences. One fix, kept only if it leaves fewer problems, or no more and removes a giveaway |
 | Learn | You turn a complaint into a lesson, and the team becomes a new version | 8 lessons, and you can remove any of them |
 | Improve | Both sides follow the lesson next time, and the record compares versions | No verdict before 5 comparisons |
 
@@ -108,16 +113,38 @@ It's about 2,100 lines of JavaScript with no dependencies. Start with `lib/engin
 
 ## How it was tested
 
-All of this was measured while building this version, with invented jobs and notes.
+All of this was measured while building the app, with invented jobs and notes, on a laptop without a graphics card. The model was gemma4:e4b unless another is named.
 
-- **Real runs.** Twelve comparisons on a laptop without a graphics card, five with qwen3.5:4b and seven with gemma4:e4b. All twelve finished, each in 1.5 to 3 minutes. The team made 5 to 8 calls and the single agent 2 to 5.
-- **The AI check is good, not perfect.** A separate AI agent wrote 20 results and marked 80 checks on them. gemma4:e4b agreed on 77 and qwen3.5:4b on 73. The first prompt scored 75 and 36, because the smaller model often stopped after one check. The same results were used to improve the prompt, so expect a little less on new ones.
+### A team against one agent
+
+Both did the same 15 jobs. Another AI picked the better result of each pair without knowing who wrote it.
+
+| Invented jobs | One agent picked | Team picked | Neither | AI calls: one agent, team |
+| --- | --- | --- | --- | --- |
+| Five messages to send | 4 | 1 | 0 | 21, 30 |
+| Five more, after changing one specialist | 3 | 1 | 1 | 18, 33 |
+| Five decisions and plans | 2 | 2 | 1 | 19, 35 |
+| **All 15** | **9** | **4** | **2** | **58, 98** |
+
+A second AI saw the last ten pairs in the opposite order and agreed nine times. Each job took 1:47 to 3:40 minutes for both sides together. On messages, the team usually lost because its editor had left out something the reader needed.
+
+The picks were made before two fixes that came out of these runs:
+
+- **Made-up people.** Both plans for one job gave work to people who aren't in the notes. Now the AI is told to write [who?] instead. On five new planning jobs, run twice each, plans with made-up people went from 3 of 10 to none. One still made up job titles.
+- **Wrong weekdays.** The same job had a plan that said "Friday 3 June", although its notes make that a Wednesday. The app now points this out. By its own count, wrong weekdays in the ten plans went from 9 of 30 with the old instruction to 2 of 40 with the new one.
+
+### What the checks can and can't do
+
+- **Marking your checks.** A separate AI agent wrote 20 results and marked 80 checks on them. gemma4:e4b agreed on 77 and qwen3.5:4b on 73. The same results were used to improve the prompt, so expect a little less on new ones.
+- **Looking up facts.** In things to send, it found 48 of 54 wrong sentences and flagged none of 64 right ones. In decisions and plans, it found 22 of 30 wrong ones but also flagged 8 of 30 right ones, nearly all of them new suggestions such as "Aim to feed 40 people". That's why the app cleans up things to send and only points things out in the rest. None of these sentences were used to choose its wording. qwen3.5:4b found just as many in things to send, but it also flagged 5 of the 64 right ones, and the editor may take those out. In decisions and plans, it found 17 of 30 and flagged 7 of 30.
+- **Fixing one thing and leaving the rest.** Asked to fix planted mistakes in five drafts, four times each, it removed all of them and left 115 of 132 other sentences as they were. With the first wording it was 13 of 66. The wording was chosen on these drafts. In four results fixed in later jobs, all 33 other sentences stayed the same. A request of your own can change more: "Make it shorter" rewrote the whole text.
+- **"Worth checking" is only a hint.** These rules compare numbers, dates and weekdays with your notes, without AI. They pointed at 29 of 90 wrong sentences and 17 of 90 right ones. They were improved after seeing those sentences, so that flatters them. On new decisions and plans they did little better than guessing, 11 of 30 wrong ones and 9 of 30 right ones, because a good plan has numbers of its own. There you see both lists, and together they pointed at 27 of the 30 wrong ones and 15 of the 30 right ones. The surest sign is a number that comes from a different note than the one cited, which was a real mistake 12 of 14 times.
+- **Knowing what you want.** "Draft a team for me" told decisions and plans from things to send in all 24 test jobs, with either model. Twelve of those were used to choose its wording.
 - **The verdict is hard to fool.** In a simulation of people with no real preference, 2.1% were ever told they clearly preferred one side within 40 comparisons. With a true 80% preference, 89% got a clear answer, after a median of 19 comparisons. Five comparisons are a hint, not proof.
-- **"Worth checking" is a hint too.** It only matches numbers. On 180 unseen sentences it pointed at 29 of the 90 wrong ones and 28 of the 90 right ones, so it can't tell you what's wrong. Fixing the causes of many false alarms has since brought that to 29 and 17 on the same sentences. What it can do is state a fact for you to check, such as "“50” isn't in your notes". One kind has held up: when a number came from a different note than the one cited, it was a real mistake all four times it came up unseen.
 
-`npm test` runs 50 tests. `npm run evaluate` prints today's scores for "worth checking", and `npm run evaluate -- --model=gemma4:e4b` marks the 80 checks with a model you have.
+`npm test` runs 73 tests. `npm run evaluate` shows today's scores for "worth checking", and `npm run evaluate -- --model=gemma4:e4b` also measures the marks, the facts and the fixes with a model you have. That took about 25 minutes here. `npm run scenario -- --model=gemma4:e4b` repeats the second five messages, then lets you choose blind. Add `--jobs=decisions` for the decisions and plans.
 
-**What this doesn't show:** that teams beat one agent, or that the app saves anyone time. It hasn't been tried by users yet.
+**What this doesn't show:** which is better for your jobs, or with a larger model, or that the app saves anyone time. The picks were an AI's, and nobody has used it on their own work yet.
 
 ## Privacy
 
@@ -130,24 +157,26 @@ All of this was measured while building this version, with invented jobs and not
 
 ## Limitations
 
-- It's been tested with two small local models on five invented jobs. The Copilot route hasn't been retested in this version.
+- It's been tested with two small local models on invented jobs. The Copilot route hasn't been retested in this version.
 - The record is one person's taste.
 - The app spots giveaways by pattern. It can miss some, and it sometimes suspects plain advice. You may also start to recognize how a team writes, which weakens the blind choice.
-- The AI check uses the same model that wrote the answer, so it can share its blind spots.
+- Both AI checks use the same model that wrote the result, so they can share its blind spots. The fact check often accepts wrong sums and claims about "most people". In the tests it also passed "it has been fixed" and missed two made-up people in a plan.
+- A plan can still give work to someone who's away. With a small model, a notice or a post can come out like a letter, with a greeting and a sign-off.
 - It's for short text jobs. Notes stop at 4,500 characters.
 - Notes can contain instructions aimed at the AI. The prompts tell it to ignore them, which helps but doesn't guarantee it. Without tools, the worst result is a misleading answer.
-- "Worth checking" reads number words in English only.
+- "Worth checking" reads number words in English only, and dates only when the month is a word.
 
 ## Roadmap
 
-1. Watch five product managers use it on their own jobs, and see whether the verdict changes what they build.
-2. Compare two teams or two models, not only a team and one agent.
-3. Let a second person choose blind on the same results.
-4. Export a finished comparison as one page to share.
+1. Watch five product managers use it on their own jobs. See whether the verdict changes what they build, and whether at least three would use it again.
+2. Find out why the team's editor leaves things out, and test a change on new jobs.
+3. Compare two teams or two models, not only a team and one agent.
+4. Let a second person choose blind on the same results.
+5. Export a finished comparison as one page to share.
 
 ## How AI helped build this
 
-I wrote the brief, set the limits and chose the direction. An AI coding agent, GitHub Copilot running Claude models, wrote most of the code, the tests and this README. Separate AI agents reviewed the code three times, and wrote and labeled the test sentences without seeing it.
+I wrote the brief, set the limits and chose the direction. An AI coding agent, GitHub Copilot running Claude models, wrote most of the code, the tests and this README. Separate AI agents reviewed the code for each version and made the blind picks above. Agents that hadn't seen the code wrote and labeled 332 of the 527 test sentences. The agent that wrote the code did the other 195, along with the message, planning and drafting jobs, which is a weaker test.
 
 ## License
 
