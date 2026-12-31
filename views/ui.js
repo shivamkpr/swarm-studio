@@ -1,4 +1,5 @@
 // Small DOM helpers. Text always goes in as text, never as HTML.
+import { noteNumber, withoutNotes } from '../lib/spec.js';
 
 export function el(tag, props, ...children) {
   const node = document.createElement(tag);
@@ -87,21 +88,28 @@ export const fileName = text => (text.toLowerCase().replace(/[^a-z0-9]+/g, '-').
 export const when = iso => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 
-// Results are plain text with "- " lists and [1] citations. This keeps both readable.
+// A decision opens with its answer, so a short first line is set large. "Dear Ms Osei," and "Subject: ..." aren't answers.
+const greeting = /^(?:(?:subject|re|to|from|date)\s*:|(?:hi|hello|hey|dear|good (?:morning|afternoon|evening))\b)|[,:]$/i;
+const answers = line => line.length <= 220 && !greeting.test(withoutNotes(line));
+
+// Results are plain text with "- " or "1. " lists and [1] citations. This keeps them readable.
 export function prose(text) {
   const box = el('div', { class: 'prose' });
   let list = null;
   for (const line of text.split(/\r?\n/)) {
-    const item = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+    const item = line.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.*)$/);
     if (!line.trim()) list = null;
     else if (item) {
-      if (!list) box.append(list = el('ul'));
-      list.append(el('li', null, cited(item[1])));
+      const kind = item[1] ? 'OL' : 'UL';
+      if (list?.tagName !== kind) box.append(list = el(kind, item[1] && { start: Number(item[1]) }));
+      list.append(el('li', null, cited(item[2])));
     } else {
       list = null;
-      box.append(el('p', null, cited(line)));
+      box.append(el('p', { class: !box.hasChildNodes() && answers(line) && 'answer' }, cited(line)));
     }
   }
   return box;
 }
-const cited = text => text.split(/(\[[\d,;\s–-]+\])/).map(part => /^\[[\d,;\s–-]+\]$/.test(part) ? el('span', { class: 'cite' }, part) : part);
+const citation = new RegExp('(' + noteNumber.source + ')');
+// Splitting on one group puts every note number at an odd place.
+const cited = text => text.split(citation).map((part, i) => i % 2 ? el('span', { class: 'cite' }, part) : part);

@@ -3,10 +3,10 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { draftTeam } from './lib/design.js';
-import { Problem, rehearse, reviseByRequest, runJob, stopReason } from './lib/engine.js';
+import { Problem, changeCalls, rehearse, reviseByRequest, runJob, stopReason } from './lib/engine.js';
 import { connect, runtimes } from './lib/providers.js';
 import { trackRecord } from './lib/record.js';
-import { budget, sameTeam, validateBrief, validateTeam } from './lib/spec.js';
+import { budget, sameTeam, validateBrief, validateTeam, workers } from './lib/spec.js';
 import { openStore } from './lib/store.js';
 
 const files = new Map([
@@ -113,21 +113,23 @@ export function studio({ home, ollamaPort = Number(process.env.SWARM_OLLAMA_PORT
 
   async function start(input) {
     const brief = validateBrief(input.brief);
-    const compare = input.compare === true;
-    const { most } = budget(validateTeam(input.team), compare);
+    // A page left open since before an update still says `compare`.
+    const { who = input.compare === false ? 'team' : 'both' } = input;
+    if (!Object.hasOwn(workers, who)) throw refuse(400, 'Choose who does the job.');
+    const { most } = budget(validateTeam(input.team), who, brief.notes);
     let team;
     const started = await begin('run', input, most, async runtime => {
       team = await exclusive(() => saveTeam(input.team));
       const run = {
-        id: randomUUID(), at: new Date().toISOString(), team, brief, runtime: input.runtime, model: input.model ?? null, label: runtime.label, compare,
+        id: randomUUID(), at: new Date().toISOString(), team, brief, runtime: input.runtime, model: input.model ?? null, label: runtime.label, compare: who === 'both',
         order: null, status: 'running', entries: {}, problems: {}, trace: [], judged: null, revisions: []
       };
       // Saved first, so a crash or restart leaves a visible, unfinished run.
       await store.save('runs', run);
       return {
-        about: { run: run.id, compare, team: { name: team.name, mode: team.mode, roles: team.roles.map(r => r.name), refine: team.refine } },
+        about: { run: run.id, who, team: { name: team.name, mode: team.mode, roles: team.roles.map(r => r.name), refine: team.refine } },
         async task(context) {
-          Object.assign(run, await runJob({ team, brief, compare }, context));
+          Object.assign(run, await runJob({ team, brief, who }, context));
           // Drawn only now, so there is no answer to leak while the work is still going.
           run.order = randomInt(2) ? ['team', 'solo'] : ['solo', 'team'];
           await store.save('runs', run);
@@ -165,11 +167,11 @@ export function studio({ home, ollamaPort = Number(process.env.SWARM_OLLAMA_PORT
     if (!run.judged) throw refuse(400, 'Choose a result first.');
     if (!side) throw refuse(400, 'Choose which result to change.');
     if (!request || request.length > 480) throw refuse(400, 'Describe the change in 1 to 480 characters.');
-    const { text } = run.revisions.findLast(r => r.side === side) ?? run.entries[side];
-    return begin('revise', { runtime: run.runtime, model: run.model, confirmed: input.confirmed }, 4, async () => ({
+    const before = run.revisions.filter(r => r.side === side), { text } = before.at(-1) ?? run.entries[side];
+    return begin('revise', { runtime: run.runtime, model: run.model, confirmed: input.confirmed }, changeCalls, async () => ({
       about: { run: id },
       async task(context) {
-        const revision = await reviseByRequest({ team: run.team, brief: run.brief, text, request }, context);
+        const revision = await reviseByRequest({ team: run.team, brief: run.brief, text, request, earlier: before.map(r => r.request) }, context);
         await exclusive(async () => {
           const fresh = await store.load('runs', id);
           fresh.revisions.push({ side, request, at: new Date().toISOString(), ...revision });

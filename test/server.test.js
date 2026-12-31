@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { studio } from '../server.js';
+import { validateTeam } from '../lib/spec.js';
 import { templates } from '../lib/templates.js';
 import { standIn } from './stand-in.js';
 
@@ -40,7 +41,7 @@ async function open(t, { script, home, callLimit } = {}) {
     }
   }
   async function run(extra = {}) {
-    const started = await api('POST', 'run', { team, brief, compare: true, ...ai, ...extra });
+    const started = await api('POST', 'run', { team, brief, who: 'both', ...ai, ...extra });
     assert.equal(started.status, 200, started.text);
     const job = await finish();
     return { ...started.body, id: job.result?.run ?? job.run, end: job };
@@ -65,13 +66,13 @@ test('every file the page needs is served, by a path that also works online from
 });
 
 test('a comparison stays blind until the user chooses, then shows who wrote what, once', async t => {
-  const { api, run, model } = await open(t);
+  const { api, run, model } = await open(t, { script: { facts: () => '{"1":"unbacked"}' } });
   const { id, team: saved } = await run();
   assert.equal(saved.version, 1);
   const hidden = await api('GET', 'runs/' + id);
   assert.equal(hidden.body.blind, true);
   assert.deepEqual(Object.keys(hidden.body.results[0]), ['text', 'flags']);
-  assert.doesNotMatch(hidden.text, /"(?:entries|order|trace|usage|calls|solo|warnings)"/);
+  assert.doesNotMatch(hidden.text, /"(?:entries|order|trace|usage|calls|solo|warnings|unbacked)"/);
   assert.doesNotMatch((await api('GET', 'state')).text, /"order"|"entries"/);
 
   const teamSlot = hidden.body.results.findIndex(r => r.text === 'Run one short class next week [1, 2].') + 1;
@@ -82,6 +83,7 @@ test('a comparison stays blind until the user chooses, then shows who wrote what
   assert.equal(open1.body.judged.blind, true);
   assert.deepEqual(open1.body.judged.scores[open1.body.order[0]], [1, 0.5, null, null]);
   assert.ok(open1.body.entries.team.usage.calls > open1.body.entries.solo.usage.calls);
+  assert.deepEqual(open1.body.entries.solo.unbacked, [{ sentence: 'Run one short class this week.', part: 'Run one short class this week.' }]);
   assert.equal((await api('POST', 'runs/' + id + '/judge', { choice: '1' })).status, 409);
   assert.equal((await api('GET', 'state')).body.teams[0].record.team, 1);
   assert.ok(model.calls.every(c => c.body.model === 'stand-in:latest'));
@@ -89,7 +91,7 @@ test('a comparison stays blind until the user chooses, then shows who wrote what
 
 test('nothing about the order exists while a run is working, and its page can be opened at once', async t => {
   const { api, finish } = await open(t, { script: { edit: () => ({ delay: 120, text: 'Team text [1].' }) } });
-  const started = await api('POST', 'run', { team, brief, compare: true, ...ai });
+  const started = await api('POST', 'run', { team, brief, who: 'both', ...ai });
   const during = await api('GET', 'runs/' + started.body.job.run);
   assert.deepEqual([during.status, during.body.status], [200, 'running']);
   assert.doesNotMatch(during.text + started.text, /"(?:order|entries|trace)"/);
@@ -118,7 +120,7 @@ test('an old copy of a team cannot quietly replace a newer one', async t => {
 
 test('a start that fails or arrives twice leaves no extra teams or runs behind', async t => {
   const { api, model, finish } = await open(t);
-  const both = await Promise.all([1, 2].map(() => api('POST', 'run', { team, brief, compare: false, ...ai })));
+  const both = await Promise.all([1, 2].map(() => api('POST', 'run', { team, brief, who: 'team', ...ai })));
   assert.deepEqual(both.map(b => b.status).sort(), [200, 409]);
   await finish();
   model.close();
@@ -142,7 +144,7 @@ test('an approved lesson makes a new version and reaches both sides of the next 
 
 test('a requested change is added beside the original and builds on the latest version', async t => {
   const { api, run, finish, model } = await open(t, { script: { revise: ({ count }) => 'Version ' + (count + 1) + ' [1].' } });
-  const { id } = await run({ compare: false });
+  const { id } = await run({ who: 'team' });
   assert.equal((await api('POST', 'runs/' + id + '/revise', { side: 'team', request: 'Shorter' })).status, 400);
   await api('POST', 'runs/' + id + '/judge', { choice: 'use' });
   for (const request of ['Shorter', 'Warmer']) {
@@ -153,6 +155,35 @@ test('a requested change is added beside the original and builds on the latest v
   assert.equal(body.entries.team.text, 'Run one short class next week [1, 2].');
   assert.deepEqual(body.revisions.map(r => r.text), ['Version 2 [1].', 'Version 3 [1].']);
   assert.match(model.calls.filter(c => c.kind === 'revise')[1].data, /Version 2/);
+});
+
+test('one agent on its own can be judged and changed, and never counts as a comparison', async t => {
+  const { api, run, finish } = await open(t);
+  const { id } = await run({ who: 'solo' });
+  const { body } = await api('GET', 'runs/' + id);
+  assert.deepEqual([body.blind, Object.keys(body.entries)], [false, ['solo']]);
+  assert.equal((await api('POST', 'runs/' + id + '/judge', { choice: '1' })).status, 400);
+  await api('POST', 'runs/' + id + '/judge', { choice: 'use' });
+  assert.equal((await api('POST', 'runs/' + id + '/revise', { side: 'solo', request: 'Shorter' })).status, 200);
+  assert.equal((await finish()).result.outcome, 'done');
+  assert.equal((await api('GET', 'state')).body.teams[0].record.total, 0);
+  assert.equal((await api('POST', 'run', { team, brief, who: 'everyone', ...ai })).status, 400);
+});
+
+test('what an older version saved, or a page from it still sends, keeps working', async t => {
+  const { api, app, run, finish, model } = await open(t);
+  const { form, ...before } = validateTeam(team);
+  const saved = { ...before, id: 'team-from-before', version: 3, saved: new Date().toISOString() };
+  await app.store.save('teams', saved);
+  const { id, team: used, end } = await run({ team: saved });
+  assert.deepEqual([form, end.result.outcome, used.version, used.form], ['answer', 'done', 3, undefined]);
+  await api('POST', 'runs/' + id + '/judge', { choice: 'tie' });
+  await api('POST', 'runs/' + id + '/revise', { side: 'team', request: 'Shorter' });
+  assert.equal((await finish()).status, 'done');
+
+  model.calls.length = 0;
+  await run({ who: undefined, compare: false });
+  assert.ok(!model.calls.some(c => c.kind === 'solo'), 'only the team was asked for');
 });
 
 test('an AI-drafted team is returned for editing and nothing is saved or run', async t => {
@@ -167,7 +198,7 @@ test('an AI-drafted team is returned for editing and nothing is saved or run', a
 
 test('stopping keeps what finished, and the studio is ready for the next run', async t => {
   const { api, run, finish, model } = await open(t, { script: { edit: () => ({ hang: true }) } });
-  const started = await api('POST', 'run', { team, brief, compare: false, ...ai });
+  const started = await api('POST', 'run', { team, brief, who: 'team', ...ai });
   while (!model.calls.some(c => c.kind === 'edit')) await wait(15);
   assert.equal((await api('POST', 'run', { team, brief, ...ai })).status, 409);
   assert.equal((await api('DELETE', 'runs')).status, 409);

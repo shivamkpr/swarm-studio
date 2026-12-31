@@ -38,6 +38,18 @@ test('a slow model is reported as slow, and a missing one as missing', async t =
   await assert.rejects(runtime.generate(prompt, never()), { code: 'unreachable' });
 });
 
+test('a request that Ollama drops is sent again twice at most, and one it refuses isn’t', async t => {
+  const replies = [500, 500, null, 500, 500, 500, 400];
+  const ai = await standIn({ script: { solo: ({ count }) => replies[count - 1] ? { status: replies[count - 1], error: 'model runner has unexpectedly stopped' } : 'Fine' } });
+  t.after(ai.close);
+  const runtime = await connect(...local(ai, { pause: 1 }));
+  assert.equal((await runtime.generate(prompt, never())).text, 'Fine');
+  for (const calls of [6, 7]) {
+    await assert.rejects(runtime.generate(prompt, never()), /unexpectedly stopped/);
+    assert.equal(ai.calls.length, calls);
+  }
+});
+
 test('replies stream in, report usage, and warn when something was cut off', async t => {
   const replies = [{ text: 'All good' }, { text: 'Cut', reason: 'length' }, { text: 'Full', promptTokens: 7900 }, { text: 'Half', cut: true }];
   const ai = await standIn({ show: { capabilities: ['completion', 'thinking'] }, script: { solo: ({ count }) => replies[count - 1] } });

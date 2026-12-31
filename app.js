@@ -7,16 +7,16 @@ import { Offline, api, ask, clock, complain, el, wait } from './views/ui.js';
 
 const main = document.getElementById('main'), pill = document.getElementById('job');
 const draftKey = 'swarm.draft.2';
-const newDraft = () => ({ id: null, version: null, team: blank(), advice: null, example: false, dirty: false });
+const newDraft = () => ({ id: null, version: null, team: blank(), advice: null, dirty: false });
 
 const app = {
   demo: false, state: null, runtimes: null, job: null, seenJob: null, onAi: null, aiOpen: false,
-  ai: { runtime: 'none', model: null, chosen: false }, compare: true, brief: { goal: '', notes: '' }, draft: newDraft(),
+  ai: { runtime: 'none', model: null, chosen: false }, who: 'both', brief: { goal: '', notes: '' }, draft: newDraft(),
 
   // Unsaved work survives a reload. Results are already on disk.
   keep() {
-    const { ai, compare, brief, draft, seenJob } = app;
-    try { localStorage.setItem(draftKey, JSON.stringify({ ai, compare, brief, draft, seenJob })); } catch { /* Storage can be blocked. The page still works. */ }
+    const { ai, who, brief, draft, seenJob } = app;
+    try { localStorage.setItem(draftKey, JSON.stringify({ ai, who, brief, draft, seenJob })); } catch { /* Storage can be blocked. The page still works. */ }
   },
   // The browser holds its own copy of the goal and notes, so deleting runs has to clear that too.
   forgetBrief(only) {
@@ -62,10 +62,10 @@ const app = {
     try { await api('POST', 'stop'); } catch (error) { complain(error); }
   },
 
-  async openTeam(team, brief, { id = null, advice = null, example = false, unsaved = false } = {}) {
+  async openTeam(team, brief, { id = null, advice = null, unsaved = false } = {}) {
     if (app.draft.dirty && !await ask({ title: 'Replace the team you’re editing?', body: '“' + (app.draft.team.name || 'Untitled team') + '” has changes you haven’t saved.', yes: 'Replace it', no: 'Keep editing' })) return false;
-    const { name, mode, roles, finish, criteria, required = '', retry = true, refine = true, lessons = [] } = structuredClone(team);
-    app.draft = { id, version: id ? team.version : null, team: { name, mode, roles, finish, criteria, required, retry, refine, lessons }, advice, example, dirty: unsaved };
+    const { name, mode, form = 'answer', roles, finish, criteria, required = '', retry = true, refine = true, lessons = [] } = structuredClone(team);
+    app.draft = { id, version: id ? team.version : null, team: { name, mode, form, roles, finish, criteria, required, retry, refine, lessons }, advice, dirty: unsaved };
     app.brief = { goal: brief.goal, notes: brief.notes };
     app.keep();
     if (location.hash === '#/build') await route();
@@ -199,7 +199,7 @@ async function route() {
 
 try {
   const kept = JSON.parse(localStorage.getItem(draftKey) ?? 'null');
-  if (kept?.draft?.team?.roles && kept.brief) Object.assign(app, { ai: kept.ai, compare: kept.compare, brief: kept.brief, draft: kept.draft, seenJob: kept.seenJob ?? null });
+  if (kept?.draft?.team?.roles && kept.brief) Object.assign(app, { ai: kept.ai, who: kept.who ?? (kept.compare === false ? 'team' : 'both'), brief: kept.brief, draft: { ...kept.draft, team: { form: 'answer', ...kept.draft.team } }, seenJob: kept.seenJob ?? null });
 } catch { /* A damaged draft is not worth blocking the page. */ }
 
 try { await app.refresh(); }

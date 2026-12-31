@@ -1,9 +1,12 @@
-import { budget, lines, max, patterns, validateBrief, validateTeam } from '../lib/spec.js';
+import { budget, forms, lines, max, patterns, validateBrief, validateTeam } from '../lib/spec.js';
+import { templates } from '../lib/templates.js';
 import { aiChoice } from './start.js';
 import { teamMap } from './map.js';
 import { api, button, choices, complain, download, el, field, fileName, keepFocus, link, plural, project, say } from './ui.js';
 
 const runMinutes = { ollama: 30, copilot: 10 };
+const runName = { both: 'Run both', team: 'Run the team', solo: 'Run one agent' };
+const runTitle = { both: 'Run the team and one agent?', team: 'Run this team?', solo: 'Run one agent?' };
 
 export function buildView(app) {
   const { draft, brief } = app;
@@ -23,7 +26,9 @@ export function buildView(app) {
 
   const noteCount = el('span', { class: 'count' });
   let starting = false;
-  const roleList = el('div'), checkList = el('div'), patternHint = el('p', { class: 'hint' });
+  // It stays while the goal or the notes are still the example's. Made-up notes next to someone's own goal need it most.
+  const madeUp = el('p', { class: 'note' }, 'This is a made-up example.' + (app.demo ? '' : ' Run it as it is, or replace the details with your own.'));
+  const roleList = el('div'), checkList = el('div'), patternHint = el('p', { class: 'hint' }), formHint = el('p', { class: 'hint' });
 
   function drawRoles(focus) {
     roleList.replaceChildren(...team.roles.map((role, i) => {
@@ -46,6 +51,7 @@ export function buildView(app) {
     if (focus !== undefined) checkList.querySelectorAll('textarea')[focus]?.focus();
   }
   const setPattern = mode => { team.mode = mode; patternHint.textContent = patterns[mode].hint; changed(); };
+  const setForm = kind => { team.form = kind; formHint.textContent = forms[kind].hint; changed(); };
   const toggle = (key, label, hint) => el('label', { class: 'toggle' }, el('input', { type: 'checkbox', checked: team[key], onchange: e => { team[key] = e.target.checked; changed(); } }),
     el('span', null, el('strong', null, label), el('span', { class: 'hint' }, hint)));
 
@@ -74,13 +80,13 @@ export function buildView(app) {
   async function run() {
     const clean = !starting && ready();
     if (!clean) return;
-    const { usual, most } = budget(clean.team, app.compare);
+    const { usual, most } = budget(clean.team, app.who, clean.brief.notes);
     starting = true;
     drawDesk();
     try {
-      const started = await app.settle(force => app.launch('run', { team: mine(clean.team, force), brief: clean.brief, compare: app.compare }, {
-        title: app.compare ? 'Run the team and one agent?' : 'Run this team?',
-        detail: ['This sends your goal, notes and the team’s drafts to GitHub Copilot, using the account your CLI is signed in to.', 'It usually takes ' + usual + ' calls and never more than ' + most + '. Each may use credits. Nothing is published or sent to anyone else.']
+      const started = await app.settle(force => app.launch('run', { team: mine(clean.team, force), brief: clean.brief, who: app.who }, {
+        title: runTitle[app.who],
+        detail: ['This sends your goal, notes and every draft to GitHub Copilot, using the account your CLI is signed in to.', 'It usually takes ' + usual + ' calls and never more than ' + most + '. Each may use credits. Nothing is published or sent to anyone else.']
       }));
       if (!started) return;
       saved(started.team);
@@ -117,16 +123,20 @@ export function buildView(app) {
   }
 
   function drawDesk() {
+    madeUp.hidden = !templates.some(t => t.brief.goal === brief.goal || t.brief.notes === brief.notes);
     noteCount.textContent = lines(brief.notes).length ? plural(lines(brief.notes).length, 'note') : 'optional';
-    const { usual, most } = budget(team, app.compare);
+    const { usual, most } = budget(team, app.who, brief.notes);
     const ai = app.demo ? 'none' : app.ai.runtime;
     keepFocus(desk, () => desk.replaceChildren(...[
-      el('h2', null, 'The run'), teamMap({ team, compare: app.compare && ai !== 'none' }),
+      el('h2', null, 'The run'), teamMap({ team, who: ai === 'none' ? 'team' : app.who }),
       app.demo ? el('p', { class: 'note' }, 'The online example can’t run teams. To use this one, export it and ', link('get Swarm Studio', project), '.') : aiChoice(app, drawDesk),
-      ai !== 'none' && el('label', { class: 'toggle' }, el('input', { type: 'checkbox', name: 'compare', checked: app.compare, onchange: e => { app.compare = e.target.checked; app.keep(); drawDesk(); } }),
-        el('span', null, el('strong', null, 'Compare with one agent'), el('span', { class: 'hint' }, 'One agent gets the same notes, assignments, checks and lessons. You choose without knowing which is which.'))),
+      ai !== 'none' && choices('who', 'Who should do it?', [
+        { value: 'both', label: 'Both, so you can compare', note: 'You choose without knowing which is which.' },
+        { value: 'team', label: 'Only the team' },
+        { value: 'solo', label: 'Only one agent', note: 'It gets the same notes, assignments, checks and lessons.' }
+      ], app.who, value => { app.who = value; app.keep(); drawDesk(); }),
       ai !== 'none' && el('p', { class: 'estimate' }, 'Usually ' + usual + ' calls, never more than ' + most + '. Stops after ' + runMinutes[ai] + ' minutes.' + (ai === 'copilot' ? ' Each call may use credits.' : '')),
-      !app.demo && el('div', { class: 'row actions' }, ai === 'none' ? button('Rehearse', rehearse, { class: 'primary' }) : button(starting ? 'Starting…' : app.compare ? 'Run both' : 'Run the team', run, { class: 'primary', disabled: starting }),
+      !app.demo && el('div', { class: 'row actions' }, ai === 'none' ? button('Rehearse', rehearse, { class: 'primary' }) : button(starting ? 'Starting…' : runName[app.who], run, { class: 'primary', disabled: starting }),
         button('Save team', () => save(false)), draft.id && button('Save as new', () => save(true), { class: 'quiet' }))
     ].filter(Boolean)));
   }
@@ -134,10 +144,11 @@ export function buildView(app) {
   drawRoles();
   drawChecks();
   patternHint.textContent = patterns[team.mode].hint;
+  formHint.textContent = forms[team.form].hint;
   form.append(...[
     draft.advice && el('div', { class: 'advice' }, el('strong', null, draft.advice.oneAgent ? 'One agent is probably enough for this.' : 'A team looks worth trying here.'),
       el('p', null, draft.advice.reason), el('p', { class: 'hint' }, 'This is the AI’s guess from your goal. Run the comparison to find out.')),
-    draft.example && el('p', { class: 'note' }, 'This is a made-up example. Run it as it is, or replace the details with your own.'),
+    madeUp,
     el('section', null, el('h2', null, 'The job'),
       field('What do you need?', input(brief, 'goal', { rows: 2, maxLength: 640, required: true })),
       field(['What should they know? ', noteCount], input(brief, 'notes', { rows: 5, maxLength: 4500 }), 'One fact per line. Results cite these by number.')),
@@ -146,10 +157,11 @@ export function buildView(app) {
       patternHint, el('h3', null, 'Specialists'), roleList),
     el('section', null, el('h2', null, 'What good looks like'),
       field('What should the editor deliver?', input(team, 'finish', { rows: 2, maxLength: 480, required: true })),
+      choices('form', 'What kind of result is that?', Object.entries(forms).map(([value, { name }]) => ({ value, label: name })), team.form, setForm, { class: 'choices segmented' }), formHint,
       el('h3', null, 'Checks'), el('p', { class: 'hint' }, 'Write these before you see any result. The AI checks its draft against them, and so do you.'), checkList),
     team.lessons.length > 0 && lessonList(team, changed),
     el('details', null, el('summary', null, 'More settings'),
-      toggle('refine', 'Check the draft and improve it once', 'A separate AI step marks each check. If any are missed, the editor gets one chance to fix them.'),
+      toggle('refine', 'Check the draft and improve it once', 'A separate AI step marks each check, and the editor gets one chance to fix what’s missed. It also looks for anything your notes don’t say. In something to send that’s taken out, and in an answer it’s only pointed out.'),
       toggle('retry', 'Ask again if a reply is unusable', 'Each step can take one extra call.'),
       field('Phrase the result must include', input(team, 'required', { maxLength: 80 }), 'Optional.')),
     el('div', { class: 'row' }, button('Export team', () => {

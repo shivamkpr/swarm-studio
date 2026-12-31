@@ -231,10 +231,12 @@ p.empty { display: block; font-size: 18px; }
 .sheet > * + * { margin-top: 16px; }
 .numeral { display: block; font: 500 76px/.8 var(--serif); color: var(--green); }
 .sheet:nth-child(2) .numeral { color: var(--ochre); }
-.prose p + *, .prose ul + * { margin-top: 12px; }
+.prose p + *, .prose ul + *, .prose ol + * { margin-top: 12px; }
 .prose ul { padding-left: 20px; }
+.prose ol { padding-left: 26px; }
 .prose li + li { margin-top: 6px; }
-.prose p:first-child { font: 500 20px/1.35 var(--serif); }
+.prose .answer { font: 500 20px/1.35 var(--serif); }
+.hint + .prose, .choices + .estimate { margin-top: 12px; }
 .cite { font-size: 12px; color: var(--muted); vertical-align: 2px; }
 .flags { background: var(--ochre-soft); color: #5d3a05; border-radius: 6px; padding: 12px 16px; font-size: 14px; }
 .flags ul { padding-left: 18px; }
@@ -277,7 +279,7 @@ td { font-variant-numeric: tabular-nums; }
 .trace section { margin: 8px 0 20px; }
 .trace details { border-top: 1px solid var(--line); }
 .trace details .prose, .trace pre { padding: 4px 0 16px; max-width: 76ch; }
-.trace .prose p:first-child { font: inherit; }
+.trace .prose .answer { font: inherit; }
 pre { white-space: pre-wrap; font: 14px/1.5 Consolas, monospace; margin: 0; }
 
 /* Record */

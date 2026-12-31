@@ -97,8 +97,10 @@ function card(app, template) {
   const mine = app.state?.teams.find(team => team.name === template.team.name);
   // Checked on click, because the goal may have been typed after the page was drawn.
   const open = () => {
-    const own = !!app.brief.goal.trim();
-    return app.openTeam(mine ?? template.team, own ? app.brief : template.brief, { id: mine?.id, example: !own });
+    const { goal, notes } = app.brief;
+    // The example of a template that was only looked at isn't the user's own job.
+    const own = !!goal.trim() && !templates.some(t => t.brief.goal === goal && t.brief.notes === notes);
+    return app.openTeam(mine ?? template.team, own ? app.brief : template.brief, { id: mine?.id });
   };
   return button([el('strong', null, template.use), el('span', null, template.team.roles.map(r => r.name).join(', ')), mine && el('span', { class: 'yours' }, 'Opens your saved team, version ' + mine.version)], open, { class: 'card' });
 }
@@ -110,4 +112,4 @@ function recent(app) {
   el('a', { href: '#/record' }, 'All teams and results'));
 }
 
-export const blank = () => ({ name: '', mode: 'parallel', roles: [{ name: '', task: '' }, { name: '', task: '' }], finish: '', criteria: ['', ''], required: '', retry: true, refine: true, lessons: [] });
+export const blank = () => ({ name: '', mode: 'parallel', form: 'answer', roles: [{ name: '', task: '' }, { name: '', task: '' }], finish: '', criteria: ['', ''], required: '', retry: true, refine: true, lessons: [] });

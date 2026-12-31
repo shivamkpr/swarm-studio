@@ -1,4 +1,4 @@
-import { lines, standards } from '../lib/spec.js';
+import { lines, standards, withoutNotes, wordCount } from '../lib/spec.js';
 import { teamMap } from './map.js';
 import { api, ask, button, choices, clock, complain, download, el, field, fileName, link, plural, project, prose, say, when } from './ui.js';
 
@@ -10,15 +10,16 @@ const heading = {
 const grade = { 1: 'Yes', 0.5: 'Partly', 0: 'No' };
 const title = (text, note) => el('header', { class: 'lead small' }, el('h1', { tabIndex: -1 }, text), note && el('p', null, note));
 
+const busy = { both: 'Both are working on it', team: 'Your team is working on it', solo: 'One agent is working on it' };
 export function progressView(app, job) {
   const map = el('div'), status = el('p', { class: 'estimate' });
   const stop = button('Stop', async () => { stop.disabled = true; await app.stop(); }, { class: 'danger' });
   const update = now => {
-    map.replaceChildren(teamMap({ team: now.team, compare: now.compare, steps: now.steps }));
+    map.replaceChildren(teamMap({ team: now.team, who: now.who, steps: now.steps }));
     status.textContent = clock(now.seconds) + ' so far. ' + plural(now.used, 'call') + ' of at most ' + now.most + '.';
   };
   update(job);
-  return { page: el('div', null, title(job.compare ? 'Both are working on it' : 'Your team is working on it', 'You can leave this page. The run carries on until it finishes or you stop it.'),
+  return { page: el('div', null, title(busy[job.who], 'You can leave this page. The run carries on until it finishes or you stop it.'),
     el('div', { class: 'panel wide' }, map, el('div', { class: 'row' }, status, stop))), update };
 }
 
@@ -28,8 +29,23 @@ function background(run) {
     el('ol', { class: 'notes' }, notes.map(n => el('li', null, n))));
 }
 
-const flagList = flags => flags.length > 0 && el('div', { class: 'flags' }, el('strong', null, 'Worth checking'), el('span', { class: 'fine' }, 'Found by matching numbers, not by AI. A number listed here may be a correct sum, and most mistakes won’t show up at all.'),
-  el('ul', null, flags.map(f => el('li', null, el('q', null, f.sentence), ' ', f.why))));
+const written = text => [prose(text), el('p', { class: 'hint' }, plural(wordCount(text), 'word'))];
+
+// Before the choice this holds only what the rules found. The AI's opinion joins it afterwards, so it can't sway anyone.
+function flagList(flags, unbacked) {
+  const all = flags.map(f => ({ ...f }));
+  for (const { sentence, part } of unbacked ?? []) {
+    // Long sentences are listed cut short. A gap such as "[date]" is listed alone, and isn't the sentence it stands in.
+    const same = all.find(f => { const listed = withoutNotes(f.sentence); return listed.endsWith('…') ? sentence.startsWith(listed.slice(0, -1)) : sentence === listed; });
+    if (!same) all.push({ sentence, why: 'The AI didn’t find ' + (part === sentence ? 'this' : '“' + part + '”') + ' in your notes.' });
+    // One sentence can have two problems, but the same one isn't said twice.
+    else if (part !== sentence && !same.why.includes('“' + part)) same.why += ' The AI didn’t find “' + part + '” in your notes.';
+  }
+  return all.length > 0 && el('div', { class: 'flags' }, el('strong', null, 'Worth checking'), el('span', { class: 'fine' }, unbacked?.length
+    ? 'Simple rules found some of these, and the rest is the AI’s opinion. Some may be right, and some mistakes won’t show up.'
+    : 'Found by simple rules, not by AI. A number listed here may be a correct sum or a new suggestion, and most mistakes won’t show up at all.'),
+  el('ul', null, all.map(f => el('li', null, el('q', null, f.sentence), ' ', f.why))));
+}
 
 function scoreGrid(criteria, label, scores) {
   return el('div', { class: 'grades' }, el('strong', null, 'Does it pass your checks?'), criteria.map((text, i) =>
@@ -68,9 +84,9 @@ export function judgeView(app, run) {
     missing?.length > 0 && el('p', { class: 'note bad' }, sideName[missing[0]] + ' didn’t finish, so there’s nothing to compare. ' + run.problems[missing[0]]),
     background(run),
     el('div', { class: both ? 'sheets-row' : 'sheets-row single' }, results.map((r, i) => el('article', { class: 'sheet', 'aria-label': both ? 'Result ' + (i + 1) : 'Result' },
-      both && el('span', { class: 'numeral', 'aria-hidden': 'true' }, String(i + 1)), prose(r.text), flagList(r.flags), scoreGrid(run.team.criteria, i, scores[i])))),
+      both && el('span', { class: 'numeral', 'aria-hidden': 'true' }, String(i + 1)), written(r.text), flagList(r.flags), scoreGrid(run.team.criteria, i, scores[i])))),
     el('div', { class: 'panel wide decide' }, choices('choice', both ? 'Which one would you use?' : 'Would you use it?', options, null, value => { choice = value; }),
-      field('What made the difference?', reason, 'Optional. You can turn this into a lesson for the team.'),
+      field('What made the difference?', reason, 'Optional. You can turn this into a lesson for later runs.'),
       el('div', { class: 'row' }, go, both && el('span', { class: 'hint' }, 'You can’t change your choice after this.'))));
 }
 
@@ -93,9 +109,13 @@ function missedBy(team, checks) {
   return missed.length ? 'Missed: ' + missed.join('; ') : '';
 }
 
+// Why the first version was sent back.
+const faults = (team, { checks, unbacked, named }) => [missedBy(team, checks), unbacked?.length && 'Not in your notes: ' + unbacked.map(u => '“' + u.part + '”').join(' '),
+  named && 'It mentioned “' + named + '”, which gave away who wrote it.'].filter(Boolean).map(text => el('p', { class: 'hint' }, text));
+
 function checkTable(run, side) {
-  const { checks } = run.entries[side], yours = run.judged.scores[side] ?? [];
-  if (!checks && yours.every(n => n === null || n === undefined)) return null;
+  const { checks, unbacked, skipped } = run.entries[side], yours = run.judged.scores[side] ?? [];
+  if (!checks && !unbacked && yours.every(n => n === null || n === undefined)) return null;
   return el('table', { class: 'checks' }, el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Check'), el('th', { scope: 'col' }, 'You'), el('th', { scope: 'col' }, 'AI'))),
     el('tbody', null, run.team.criteria.map((text, i) => {
       const mine = yours[i] ?? null, theirs = checks?.[i];
@@ -105,10 +125,10 @@ function checkTable(run, side) {
     }), checks && run.team.lessons.map(({ text }, i) => {
       const mark = checks[run.team.criteria.length + i];
       return mark && el('tr', null, el('th', { scope: 'row' }, 'Lesson: ' + text, !mark.met && mark.why && el('span', { class: 'hint' }, 'The AI said: ' + mark.why)), el('td', null, '–'), el('td', null, mark.met ? 'Yes' : 'No'));
-    })));
+    }), unbacked && el('tr', null, el('th', { scope: 'row' }, run.team.form === 'message' ? 'Says only what your notes say' : 'Takes its facts from your notes'), el('td', null, '–'), el('td', null, unbacked.length ? 'No' : skipped ? '–' : 'Yes'))));
 }
 
-const kindName = { plan: 'Plan', work: 'Draft', write: 'First version', check: 'AI check', revise: 'Revision' };
+const kindName = { plan: 'Plan', work: 'Draft', write: 'First version', check: 'AI check', facts: 'Fact check', revise: 'Revision' };
 export function traceList(run) {
   if (!run.trace?.length) return null;
   return el('details', { class: 'trace' }, el('summary', null, 'How it was made'), ['team', 'solo'].map(side => {
@@ -121,12 +141,16 @@ export function traceList(run) {
 }
 
 function version(run, side, text, label) {
-  const sources = lines(run.brief.notes).map((n, i) => '[' + (i + 1) + '] ' + n).join('\n');
+  const sources = lines(run.brief.notes).map((n, i) => '[' + (i + 1) + '] ' + n).join('\n'), plain = withoutNotes(text);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(text); say('Copied.'); } catch { complain(new Error('Copying is blocked in this browser. Use Download instead.')); }
+    try {
+      await navigator.clipboard.writeText(plain);
+      say(plain === text ? 'Copied.' : 'Copied, without the note numbers.');
+    } catch { complain(new Error('Copying is blocked in this browser. Use Download instead.')); }
   };
+  const file = sources ? 'Download with notes' : 'Download';
   return el('div', { class: 'row' }, button('Copy', copy, { 'aria-label': 'Copy ' + label }),
-    button('Download', () => download(fileName(run.team.name + '-' + side) + '.txt', run.brief.goal + '\n\n' + text + (sources ? '\n\nNotes\n' + sources : '') + '\n'), { 'aria-label': 'Download ' + label }));
+    button(file, () => download(fileName(run.team.name + '-' + side) + '.txt', run.brief.goal + '\n\n' + text + (sources ? '\n\nNotes\n' + sources : '') + '\n'), { 'aria-label': file + ': ' + label }));
 }
 
 export function revealView(app, run, fresh) {
@@ -144,9 +168,8 @@ export function revealView(app, run, fresh) {
     return el('article', { class: 'sheet ' + side + (chosen === side ? ' chosen' : ''), 'aria-label': sideName[side] },
       both && el('p', { class: 'hint' }, 'Result ' + (sides.indexOf(side) + 1) + ' was written by'),
       el('p', { class: 'stamp' }, sideName[side], chosen === side && el('span', null, 'Your choice')),
-      prose(entry.text), flagList(entry.flags), entry.warnings.map(w => el('p', { class: 'note' }, w)),
-      entry.before && el('details', null, el('summary', null, 'First version, before the AI check'), prose(entry.before.text),
-        el('p', { class: 'hint' }, missedBy(run.team, entry.before.checks) || 'It mentioned “' + entry.before.named + '”, which gave away who wrote it.')),
+      written(entry.text), flagList(entry.flags, entry.unbacked), entry.warnings.map(w => el('p', { class: 'note' }, w)),
+      entry.before && el('details', null, el('summary', null, 'First version, before the AI check'), faults(run.team, entry.before), prose(entry.before.text)),
       checkTable(run, side), version(run, side, entry.text, sideName[side] + ' result'));
   };
   return el('div', { class: fresh ? 'fresh' : '' },
@@ -156,7 +179,7 @@ export function revealView(app, run, fresh) {
     el('div', { class: 'after' }, costTable(run, sides), sample ? tryIt(app, run) : [change(app, run, chosen ?? sides[0], sides), teach(app, run)]),
     run.revisions.length > 0 && el('section', { class: 'revisions' }, el('h2', null, 'Changes you asked for'), run.revisions.map((r, i) => el('article', { class: 'sheet ' + r.side },
       el('p', { class: 'stamp' }, sideName[r.side] + ', version ' + (run.revisions.slice(0, i + 1).filter(x => x.side === r.side).length + 1)), el('p', { class: 'hint' }, 'You asked: ' + r.request),
-      prose(r.text), flagList(r.flags), r.warnings.map(w => el('p', { class: 'note' }, w)), r.asked?.met === false && el('p', { class: 'note' }, 'The AI check thinks this misses part of what you asked for. ' + r.asked.why),
+      written(r.text), flagList(r.flags, r.unbacked), r.warnings.map(w => el('p', { class: 'note' }, w)), r.asked?.met === false && el('p', { class: 'note' }, 'The AI check thinks this misses part of what you asked for. ' + r.asked.why),
       r.checks && el('p', { class: 'hint' }, 'AI check: ' + (r.asked?.met ? 'it does what you asked, and ' : '') + r.checks.filter(c => c.met).length + ' of ' + r.checks.length + ' checks met. ' + missedBy(run.team, r.checks)), version(run, r.side, r.text, 'version ' + (i + 2))))),
     traceList(run), !sample && again(app, run));
 }
@@ -164,10 +187,10 @@ export function revealView(app, run, fresh) {
 function tryIt(app, run) {
   if (app.demo) return el('section', { class: 'panel' }, el('h2', null, 'Now try it on your own job'),
     el('p', null, 'Swarm Studio is free and runs on your computer. With a real team you can ask for changes, keep lessons, and build a record of whether the team earns its extra cost.'),
-    el('div', { class: 'row' }, link('Get Swarm Studio', project, { class: 'primary' }), button('Look at this team', () => app.openTeam(run.team, run.brief, { example: true }))));
+    el('div', { class: 'row' }, link('Get Swarm Studio', project, { class: 'primary' }), button('Look at this team', () => app.openTeam(run.team, run.brief))));
   return el('section', { class: 'panel' }, el('h2', null, 'Now try it on something real'),
     el('p', null, 'With a real team you can ask for changes, keep lessons, and build a record of whether the team earns its extra cost.'),
-    el('div', { class: 'row' }, button('Open this team', () => app.openTeam(run.team, run.brief, { example: true }), { class: 'primary' }), el('a', { href: '#/' }, 'Describe my own job')));
+    el('div', { class: 'row' }, button('Open this team', () => app.openTeam(run.team, run.brief), { class: 'primary' }), el('a', { href: '#/' }, 'Describe my own job')));
 }
 
 function change(app, run, side, sides) {
@@ -180,7 +203,7 @@ function change(app, run, side, sides) {
     go.disabled = true;
     try {
       const started = await app.launch('runs/' + run.id + '/revise', { side, request: text.value }, {
-        runtime: run.runtime, title: 'Send this change to Copilot?', detail: 'This sends the result, your goal, notes and request to GitHub Copilot. It takes up to 4 calls, and each may use credits.'
+        runtime: run.runtime, title: 'Send this change to Copilot?', detail: 'This sends the result, your goal, notes and request to GitHub Copilot. It takes up to 6 calls, and each may use credits.'
       });
       if (!started) return;
       progress.hidden = false;
@@ -204,7 +227,7 @@ function change(app, run, side, sides) {
 function teach(app, run) {
   const { team, judged } = run;
   const saved = app.state.teams.find(t => t.id === team.id);
-  const weak = team.criteria.find((_, i) => judged.scores.team?.[i] === 0);
+  const weak = team.criteria.find((_, i) => (judged.scores.team ?? judged.scores.solo)?.[i] === 0);
   const text = el('textarea', { rows: 3, maxLength: 240, placeholder: 'Always say when to stop.', value: weak ? 'Always meet this check: ' + weak : '' });
   const go = button('Keep this lesson', async () => {
     if (!text.value.trim()) return complain(new Error('Write the lesson first. One instruction is enough.'));
@@ -216,9 +239,9 @@ function teach(app, run) {
       text.value = '';
     } catch (error) { complain(error); }
   });
-  return el('section', { class: 'panel' }, el('h2', null, 'Teach the team'), saved
+  return el('section', { class: 'panel' }, el('h2', null, 'Teach it for next time'), saved
     ? [judged.reason && el('p', { class: 'hint said' }, 'You wrote: “' + judged.reason + '” To make it a habit, write it as an instruction.'),
-      field('What should it do from now on?', text, 'Both sides of the next comparison get this, so the test stays fair. You can remove it later.'), el('div', { class: 'row' }, go)]
+      field('What should it do from now on?', text, 'The team and the single agent both get this, so a comparison stays fair. You can remove it later.'), el('div', { class: 'row' }, go)]
     : el('p', null, 'This team has been deleted, so it can’t keep new lessons.'));
 }
 

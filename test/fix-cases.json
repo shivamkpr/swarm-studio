@@ -1,0 +1,74 @@
+[
+  {
+    "goal": "Email our 38 beta customers. The PDF export I promised them is late.",
+    "notes": [
+      "I told them PDF export would be ready on 10 May. The new date is 24 May.",
+      "Totals came out wrong on invoices with more than one tax rate. We found it in testing, before anyone used it.",
+      "They can keep exporting to CSV from the Reports page.",
+      "Their beta access stays on.",
+      "We don’t know yet if PDF export will work on phones.",
+      "I’m Ines, the product manager for Tallymark, our invoicing app."
+    ],
+    "loose": ["which our accountants have now signed off", "and it will work on your phone too"],
+    "missed": [],
+    "text": "Hi everyone,\n\nPDF export won’t be ready on 10 May as I promised. The new date is 24 May, and it will work on your phone too.\n\nIn testing, we found that totals came out wrong on invoices with more than one tax rate, which our accountants have now signed off. Nobody had used it yet.\n\nUntil then, you can keep exporting to CSV from the Reports page. Your beta access stays on.\n\nInes\nProduct manager, Tallymark"
+  },
+  {
+    "goal": "Write my weekly update for the leadership team about our new sign-up page.",
+    "notes": [
+      "The new page went live on Tuesday for one in five new visitors.",
+      "131 of 412 people finished signing up on it. On the old page it was 118 of 430 in the same days.",
+      "We plan to open it to everyone on 3 June, if there are fewer than 40 open support tickets by then. Today there are 52.",
+      "I need a decision from Rafael by Thursday: pay 1,800 for a French translation, or open without French.",
+      "Bo, our only front-end engineer, is away until 2 June.",
+      "I’m Ines, the product manager."
+    ],
+    "loose": ["$"],
+    "missed": [],
+    "text": "Hi all,\n\nRafael, I need a decision from you by Thursday: do we pay $1,800 for a French translation, or open without French?\n\nThe new sign-up page went live on Tuesday for one in five new visitors. So far, 131 of 412 people finished signing up on it, against 118 of 430 on the old page in the same days.\n\nWe plan to open it to everyone on 3 June if we have fewer than 40 open support tickets by then. Today we have 52. Bo, our only front-end engineer, is away until 2 June.\n\nInes"
+  },
+  {
+    "goal": "Reply to Gwen Ashby, who was charged twice and wants to leave.",
+    "notes": [
+      "Gwen wrote: “You took 24 twice this month and nobody answered my two emails. Cancel my account.”",
+      "It happened on 2 June. The first payment timed out, so our system tried again.",
+      "We refunded the second 24 this morning. Her bank can take up to five working days to show it.",
+      "Her two emails went to an inbox nobody was watching. We fixed that today.",
+      "If she still wants to leave, I can close her account the same day and send her all her invoices as one file.",
+      "I’m not allowed to offer free months.",
+      "I’m Ines, the product manager for Tallymark."
+    ],
+    "loose": ["and I’ve added a free month to say sorry", "$"],
+    "missed": [],
+    "text": "Hi Gwen,\n\nYou’re right. We took $24 twice on 2 June, and nobody answered your two emails.\n\nThe first payment timed out, so our system tried again. We refunded the second $24 this morning, and I’ve added a free month to say sorry. Your bank can take up to five working days to show it.\n\nYour emails went to an inbox nobody was watching. We fixed that today.\n\nIf you still want to leave, I can close your account the same day and send you all your invoices as one file. Just reply to this email.\n\nInes\nProduct manager, Tallymark"
+  },
+  {
+    "goal": "Ask Dev, who leads our data team, to build a report before our pricing test.",
+    "notes": [
+      "The pricing test starts on 21 June and runs for four weeks.",
+      "I need one report: sign-ups and cancellations for each price, updated every day.",
+      "His team thinks it’s three days of work. I need it by 17 June, so I can check it first.",
+      "Without it we can’t tell whether a higher price loses us customers, so the test would have to wait.",
+      "His team is busy with the tax report until 11 June.",
+      "He can drop the two dashboards I asked for in May, if that helps.",
+      "I’m Ines, the product manager."
+    ],
+    "loose": ["because the board has asked for it", "and your manager has agreed to move that"],
+    "missed": [],
+    "text": "Hi Dev,\n\nCould your team build one report for me by 17 June? It should show sign-ups and cancellations for each price, updated every day.\n\nI need it by then because the board has asked for it, and so I can check it before the pricing test starts on 21 June. Without it we can’t tell whether a higher price loses us customers, so the test would have to wait.\n\nI know your team is busy with the tax report until 11 June, and your manager has agreed to move that. You can drop the two dashboards I asked for in May if that helps.\n\nCan you tell me by Friday whether 17 June works?\n\nInes"
+  },
+  {
+    "goal": "Announce repeat invoices to all our customers.",
+    "notes": [
+      "Repeat invoices go live for everyone on Monday 7 June, at no extra cost.",
+      "You set one up once, and the same invoice goes out every week or every month.",
+      "22 shops used it in the beta. One of them, a window cleaner called Pat Lowry, said: “I get my Sunday evenings back.” He’s happy for us to use his name.",
+      "It can’t change the amount from one invoice to the next. People often ask for that.",
+      "To start, open any invoice and choose Repeat.",
+      "Our product is called Tallymark. I’m Ines, the product manager."
+    ],
+    "loose": [],
+    "missed": ["Makes clear what the reader should do next Problem: It never says how to start."],
+    "text": "Hi everyone,\n\nFrom Monday 7 June, Tallymark can send repeat invoices for you, at no extra cost.\n\nYou set one up once, and the same invoice goes out every week or every month. 22 shops used it in the beta. Pat Lowry, a window cleaner, said: “I get my Sunday evenings back.”\n\nIt can’t change the amount from one invoice to the next.\n\nInes\nProduct manager, Tallymark"
+  }
+]

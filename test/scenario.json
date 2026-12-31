@@ -1,0 +1,61 @@
+[
+  {
+    "goal": "Tell Arun Mehta we won’t build the stock tracking he asked for.",
+    "notes": [
+      "Arun runs a plumbing firm with three vans. He wrote: “Can Tallymark keep track of my parts? I’d happily pay more for it.”",
+      "We won’t build stock tracking. We looked at it in March and decided to stick to invoices.",
+      "He can export every line of his invoices to a spreadsheet from the Reports page. Two other plumbers do that each Friday to see which parts they used.",
+      "The export shows what he sold, not what’s left in the van.",
+      "I can call him on Wednesday or Friday afternoon if he’d like to talk it through.",
+      "I’m Ines, the product manager for Tallymark, our invoicing app."
+    ]
+  },
+  {
+    "goal": "Tell our support team what changes on Monday, when the new price starts.",
+    "notes": [
+      "From Monday 5 July, new customers pay 29 a month instead of 24.",
+      "Anyone who joined before then keeps paying 24 until 31 December. We haven’t decided what happens after that.",
+      "Yearly plans stay at 240.",
+      "The price page changes at 9:00 on Monday. Some of our emails will still show the old price until Wednesday.",
+      "If someone is charged the wrong price, pass it to Femi. She can refund up to 50 without asking anyone.",
+      "Please don’t offer anyone a discount.",
+      "I’m Ines, the product manager for Tallymark."
+    ]
+  },
+  {
+    "goal": "Invite 12 customers to try our phone app before anyone else.",
+    "notes": [
+      "All 12 send invoices from their phone every week.",
+      "The test runs from 14 to 25 June. We ask for two calls of 20 minutes, one each week.",
+      "Everyone gets 40 as a thank-you after the second call.",
+      "It only works on iPhones for now. Android comes later, and we don’t have a date.",
+      "They need to reply by 9 June and say which phone they have.",
+      "The test uses a copy of their data, so nothing they do in it can change their real invoices.",
+      "I’m Ines, the product manager for Tallymark, our invoicing app."
+    ]
+  },
+  {
+    "goal": "Write to all our customers about yesterday’s outage.",
+    "notes": [
+      "Tallymark was down on Tuesday 15 June from 10:20 to 11:50.",
+      "640 invoices were due to go out in that time. They all went out by 14:00 the same day.",
+      "Nothing was lost.",
+      "Nine customers had an invoice sent twice. I’ve already written to them.",
+      "We don’t know the cause yet. We’ll say what we find on our status page by Friday.",
+      "If someone’s client didn’t get an invoice, they can open it and choose Send again.",
+      "I’m Ines, the product manager."
+    ]
+  },
+  {
+    "goal": "Ask Marta, who leads sales, to stop promising a bank connection we haven’t planned.",
+    "notes": [
+      "Marta’s team told three customers that Tallymark will connect to their bank by September.",
+      "It isn’t in our plan for this year. The earliest we could start is January.",
+      "Two of the three signed up because of it. Together they pay 3,400 a year.",
+      "I’d like her to tell all three by Friday. I can join the calls.",
+      "I can send her team a one-page list of what’s coming, and update it on the first of every month.",
+      "Her team has had a hard quarter, and I don’t want this to sound like blame.",
+      "I’m Ines, the product manager."
+    ]
+  }
+]

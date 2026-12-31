@@ -6,19 +6,20 @@ import { setTimeout as wait } from 'node:timers/promises';
 
 const kindOf = system =>
   system.startsWith('You design') ? 'design' : system.startsWith('You coordinate') ? 'plan'
-    : system.startsWith('You check') ? 'check' : system.startsWith('Improve') ? 'revise'
+    : system.startsWith('You check facts') ? 'facts' : system.startsWith('You check') ? 'check' : system.startsWith('Improve') ? 'revise'
       : system.includes('Weigh the drafts') ? 'edit' : system.startsWith('You write') ? 'solo' : 'work';
 
 const checksIn = system => (system.split('Checks:\n')[1] ?? '').split('\n').filter(l => /^\d+\. /.test(l)).length;
 
 const usual = {
   design: () => JSON.stringify({
-    one_agent_enough: false, reason: 'Three separate questions need answering before anyone can decide.', name: 'Garden planners', pattern: 'parallel',
+    kind: 'plan', one_agent_enough: false, reason: 'Three separate questions need answering before anyone can decide.', name: 'Garden planners', pattern: 'parallel',
     roles: [{ name: 'Plant picker', task: 'Choose plants that suit the light and soil in the notes.' }, { name: 'Budget keeper', task: 'Keep the plan inside the money available.' }],
     deliverable: 'A one-page planting plan with costs.', criteria: ['Names the plants', 'Stays inside the budget', 'Says what to do first']
   }),
   plan: () => JSON.stringify({ jobs: [{ role: 1, focus: 'Who asked?' }, { role: 3, focus: 'When to stop?' }] }),
   check: ({ system }) => JSON.stringify({ checks: Array.from({ length: checksIn(system) }, (_, i) => ({ n: i + 1, met: true, why: 'It is there.' })) }),
+  facts: ({ data }) => JSON.stringify(Object.fromEntries(JSON.parse(data.slice('DATA\n'.length)).sentences.map((_, i) => [i + 1, 'note 1']))),
   work: ({ system }) => 'Finding from ' + system.match(/You are (.+?)\./)[1] + ' [1].',
   edit: () => 'Run one short class next week [1, 2].', solo: () => 'Run one short class this week [2].', revise: () => 'Run one short class and stop below three bookings [1].'
 };

@@ -18,7 +18,8 @@ function teamCard(app, team) {
   const { record } = team;
   const times = n => n === null ? null : n.toFixed(1) + ' times the calls of one agent';
   return el('article', { class: 'panel team-card' }, el('h3', null, team.name, el('span', { class: 'hint' }, ' Version ' + team.version)),
-    record.total ? [tally(record), el('p', null, el('strong', null, record.verdict.text)), record.basis && el('p', { class: 'hint' }, record.basis), record.calls !== null && el('p', { class: 'hint' }, 'On average it used ' + times(record.calls) + '.')]
+    record.total ? [tally(record), el('p', null, el('strong', null, record.verdict.text)),
+      record.verdict.alone && el('p', { class: 'hint' }, 'One agent also takes fewer calls. To use it on its own, open this team and choose “Only one agent”.'), record.basis && el('p', { class: 'hint' }, record.basis), record.calls !== null && el('p', { class: 'hint' }, 'On average the team used ' + times(record.calls) + '.')]
       : el('p', { class: 'hint' }, 'No comparisons yet.'),
     record.leftOut > 0 && el('p', { class: 'hint' }, plural(record.leftOut, 'comparison') + ' left out because the text gave away who wrote it.'),
     record.versions.length > 1 && el('table', null, el('caption', null, 'Is it improving?'),

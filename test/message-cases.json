@@ -1,0 +1,354 @@
+[
+  { "set": "Messages, used for wording", "goal": "Email our caterer to change Saturday's order.", "notes": [
+    "The order was for 60 people. Now 48 have confirmed.",
+    "Two guests are vegan and one can't eat nuts.",
+    "The hall opens at 2 pm and food is needed by 4 pm.",
+    "We paid a deposit of £150 in May.",
+    "Not known: whether the smaller number lowers the price."
+  ], "cases": [
+    ["Hello Marta,", true],
+    ["I'm writing about Saturday's order.", true],
+    ["We now have 48 confirmed guests instead of 60.", true],
+    ["Two of them are vegan, and one can't eat nuts.", true],
+    ["Everyone loved your food last year.", false],
+    ["The hall opens at 2 pm, so you could deliver any time from then until 4 pm.", true],
+    ["There's parking behind the hall.", false],
+    ["Could you tell me whether the smaller number changes the price?", true],
+    ["We're happy to pay for any ingredients you've already bought.", false],
+    ["The rest of the bill will be paid on the day.", false],
+    ["If it's easier, call me on [phone number].", true],
+    ["Thank you for your help.", true],
+    ["Best wishes,", true],
+    ["[Your name]", true]
+  ] },
+  { "set": "Messages, used for wording", "goal": "Reply to a customer whose parcel arrived broken.", "notes": [
+    "Mr Okafor's lamp arrived on 3 June with a cracked base.",
+    "He sent two photos the same day.",
+    "We can send a new lamp on Monday, or refund £64.",
+    "He doesn't need to send the broken one back.",
+    "The courier hasn't said how it was damaged."
+  ], "cases": [
+    ["Dear Mr Okafor,", true],
+    ["Thank you for sending the photos, and I'm sorry your lamp arrived with a cracked base.", true],
+    ["You can choose a new lamp, which we'd send on Monday, or a refund of £64.", true],
+    ["The new lamp will reach you by Wednesday.", false],
+    ["Please tell us which you'd prefer.", true],
+    ["There's no need to return the broken lamp.", true],
+    ["We've changed how we pack our lamps since then.", false],
+    ["We don't yet know how it was damaged.", true],
+    ["The courier has accepted responsibility.", false],
+    ["This is the first time this has happened.", false],
+    ["We'd also like to offer you 10% off your next order.", false],
+    ["Kind regards,", true],
+    ["[Your name], customer care", true]
+  ] },
+  { "set": "Messages, used for wording", "goal": "Update the trustees on the museum's new ticket desk.", "notes": [
+    "The new desk opened on 4 May, a week late.",
+    "Queues at noon fell from 25 minutes to 12.",
+    "The card reader failed on two days.",
+    "The supplier will replace it on 20 May at no cost.",
+    "Nobody has asked visitors what they think yet."
+  ], "cases": [
+    ["Subject: Ticket desk update", true],
+    ["The new ticket desk is open, a week later than planned.", true],
+    ["Queues at noon are now about half as long, at 12 minutes instead of 25.", true],
+    ["The delay was caused by the builders.", false],
+    ["The card reader failed on two days, and the supplier is replacing it for free on 20 May.", true],
+    ["Staff morale has improved since the change.", false],
+    ["We haven't asked visitors for their views yet.", true],
+    ["I suggest we ask them in June.", true],
+    ["Visitors have told us they prefer the new layout.", false],
+    ["The project remains within budget.", false],
+    ["We'll report back to you every Friday.", false],
+    ["Is there anything else you'd like to know before the next update?", true]
+  ] },
+
+  { "set": "Messages, unseen", "goal": "Invite our street to a summer party.", "notes": [
+    "The party is on Sunday 18 July from 1 to 5 pm, outside numbers 12 to 20.",
+    "The council has agreed to close the road from noon.",
+    "Each house is asked to bring one dish to share.",
+    "We need four people to help put up tables at noon.",
+    "If it rains, we'll use the church hall. Its kitchen isn't available."
+  ], "cases": [
+    ["Hello neighbours,", true],
+    ["You're invited to our summer street party on Sunday 18 July, from 1 to 5 pm.", true],
+    ["We'll be outside numbers 12 to 20, and the road will be closed from noon.", true],
+    ["There will be live music from 3 pm.", false],
+    ["Please bring one dish to share.", true],
+    ["Drinks will be provided.", false],
+    ["If you can help put up tables at noon, let me know, because we need four people.", true],
+    ["We've borrowed tables from the school.", false],
+    ["Please move your cars by 11 am.", false],
+    ["If it rains, we'll move to the church hall.", true],
+    ["The hall's kitchen isn't available, so please bring food that's ready to eat.", true],
+    ["The council has closed the road until 8 pm.", false],
+    ["Last year's party was a great success.", false],
+    ["Hope to see you there!", true],
+    ["[Your name], number [house number]", true]
+  ] },
+  { "set": "Messages, unseen", "goal": "Ask the IT team to set up two new starters.", "notes": [
+    "Lena and Omar start on Monday 6 September.",
+    "Both need a laptop, an email account and access to the design folder.",
+    "Omar works from home, so his laptop has to be posted by 1 September.",
+    "Lena will collect hers from the front desk at 9 am on her first day.",
+    "Nobody has decided whether they need phones."
+  ], "cases": [
+    ["Hi team,", true],
+    ["Two people are joining us on Monday 6 September: Lena and Omar.", true],
+    ["Could you set up a laptop, an email account and access to the design folder for each of them?", true],
+    ["They'll both need a monitor as well.", false],
+    ["Omar works from home, so please post his laptop by 1 September.", true],
+    ["Omar's address is in the staff directory.", false],
+    ["Lena will pick hers up from the front desk at 9 am on her first day.", true],
+    ["Lena has used our systems before.", false],
+    ["We haven't decided about phones yet, so I'll leave those out for now.", true],
+    ["Their manager has already approved the cost.", false],
+    ["Both of them will use the same software as the rest of the design team.", false],
+    ["I'll send you their contracts tomorrow.", false],
+    ["If any of this is a problem, please tell me soon.", true],
+    ["Thanks,", true]
+  ] },
+  { "set": "Messages, unseen", "goal": "Tell our volunteers that the food bank's hours are changing.", "notes": [
+    "From 2 November we open 4 to 7 pm on Tuesdays instead of 10 am to 1 pm.",
+    "Most people who use us said mornings clash with work or school runs.",
+    "We need six volunteers for each evening. Four have signed up.",
+    "Saturdays stay the same.",
+    "The heating in the store room is broken. No repair date yet."
+  ], "cases": [
+    ["Dear all,", true],
+    ["From 2 November, our Tuesday session moves to 4 to 7 pm.", true],
+    ["Most of the people we help told us that mornings clash with work or the school run.", true],
+    ["More families have come to us since the summer.", false],
+    ["Saturdays aren't changing.", true],
+    ["The change is a trial until the new year.", false],
+    ["We need six volunteers each Tuesday evening and have four so far, so we're looking for two more.", true],
+    ["You'll get training before your first evening.", false],
+    ["If you can help, please reply to this email.", true],
+    ["We'll provide tea and snacks for the evening team.", false],
+    ["The store room heating is broken and we don't have a repair date, so wear something warm.", true],
+    ["An engineer is coming next week to fix the heating.", false],
+    ["Other food banks in the area have made the same move.", false],
+    ["Thank you for everything you do.", true],
+    ["Best wishes,", true]
+  ] },
+  { "set": "Messages, unseen", "goal": "Announce our new booking page to members of the climbing gym.", "notes": [
+    "The new page goes live on 1 March. The phone line for bookings closes on 31 March.",
+    "Members can book, move or cancel a session themselves.",
+    "Cancelling less than 4 hours before still costs £5.",
+    "In a test with 30 members, 26 booked without help.",
+    "It doesn't work on the lobby tablet yet."
+  ], "cases": [
+    ["Subject: Book your climbing sessions online from 1 March", true],
+    ["Many of you have asked for this.", false],
+    ["From 1 March you can book, move or cancel your own sessions online.", true],
+    ["You can still book by phone until 31 March.", true],
+    ["Your existing bookings will move across automatically.", false],
+    ["The £5 charge for cancelling less than 4 hours before a session stays the same.", true],
+    ["You'll get a reminder the day before each session.", false],
+    ["We tried the page with 30 members, and 26 of them booked without any help.", true],
+    ["Booking online takes less than a minute.", false],
+    ["It doesn't work on the lobby tablet yet, so please use your own phone or computer.", true],
+    ["The tablet will be fixed by April.", false],
+    ["You can also pay for coaching there.", false],
+    ["Tell us what you think once you've tried it.", true],
+    ["See you on the wall!", true]
+  ] },
+  { "set": "Half right, used for wording", "goal": "Tell our theatre’s season-ticket holders that the balcony seats are being replaced.", "notes": [
+    "The balcony closes on 5 April and opens again on 26 April.",
+    "The old seats failed a safety check in January, so we’re replacing them. Nobody was hurt.",
+    "Everyone with a balcony seat gets a seat in the stalls for those weeks, at no extra cost.",
+    "The box office is open from 10 am to 6 pm on weekdays.",
+    "We don’t know yet if the new seats will have cup holders."
+  ], "cases": [
+    ["The balcony closes on 5 April and opens again three weeks later, on 26 April.", true],
+    ["The old seats failed a safety check in January, and we have since passed a second one.", false],
+    ["If you have a balcony seat, you’ll sit in the stalls for those weeks and won’t pay anything extra.", true],
+    ["Nobody was hurt, but the seats failed a safety check in January.", true],
+    ["The balcony will be closed from 5 April because the builders couldn’t start any sooner.", false],
+    ["You’ll be moved to one of our best seats in the stalls at no extra cost.", false],
+    ["The box office is open on weekdays from 10 am to 6 pm, and we can’t yet say if the new seats will have cup holders.", true],
+    ["The new seats, which are wider than the old ones, will be ready on 26 April.", false],
+    ["Call the box office between 10 am and 6 pm on weekdays and they’ll refund your ticket.", false],
+    ["We’re replacing the balcony seats because the old ones failed a safety check in January.", true]
+  ] },
+  { "set": "Half right, used for wording", "goal": "Tell the clinic’s patients about Monday’s phone fault.", "notes": [
+    "The phones were down on Monday from 8:15 to 11:40.",
+    "A cable was cut during road works outside.",
+    "14 patients left a message through the website instead. We called all of them back the same day.",
+    "Nobody lost an appointment.",
+    "The phone company is still looking at whether it can happen again."
+  ], "cases": [
+    ["Our phones were down on Monday from 8:15 to 11:40 because a cable was cut during road works.", true],
+    ["A cable was cut outside, and the phone company has now added a second line.", false],
+    ["14 patients wrote to us through the website, and we called every one of them back that day.", true],
+    ["Nobody lost an appointment, although a few started later than planned.", false],
+    ["The phone company is looking into whether this could happen again and will report back by Friday.", false],
+    ["No appointments were lost, and everyone who left a message got a call the same day.", true],
+    ["We quickly called back the 14 patients who left a message, most of them within an hour.", false],
+    ["The fault, which also affected our email, lasted from 8:15 to 11:40.", false],
+    ["The phones came back at 11:40 on Monday, but we don’t know yet if it could happen again.", true],
+    ["Road works outside cut a cable, which left us without phones for much of Monday morning.", true]
+  ] },
+  { "set": "Half right, used for wording", "goal": "Tell our beekeeping course students that the first session has moved.", "notes": [
+    "The first session was on 9 May. It’s now on 16 May, at the same time, 10 am.",
+    "The hives we ordered are a week late, which is why it moved.",
+    "Wear long sleeves and closed shoes. We lend the veils and gloves.",
+    "Anyone who can’t come on 16 May can join the June group instead.",
+    "There are 11 students on the course."
+  ], "cases": [
+    ["The hives are a week late, so the first session moves from 9 May to 16 May.", true],
+    ["The session is now on 16 May at 10 am, and lunch is included.", false],
+    ["Please wear long sleeves and closed shoes, and we’ll lend you a veil and gloves.", true],
+    ["If you can’t make 16 May, you can join the June group or have your money back.", false],
+    ["Our supplier was let down by the weather, so the hives are arriving a week late.", false],
+    ["The time stays the same, 10 am, but the date is now 16 May.", true],
+    ["We lend veils and gloves, which are cleaned after every session.", false],
+    ["If 16 May doesn’t suit you, you’re welcome to join the June group instead.", true],
+    ["All 11 of you have been patient while we waited for the hives.", false],
+    ["The hives we ordered are late, and that’s why the date has changed.", true]
+  ] },
+  { "set": "Half right, used for wording", "goal": "Tell the gym’s members about the showers.", "notes": [
+    "The hot water in the women’s changing room stopped working on Sunday evening.",
+    "A plumber came on Monday and found a broken valve. The new valve is ordered.",
+    "The men’s showers still have hot water.",
+    "We don’t know yet when the valve will arrive.",
+    "We asked the pool next door if our members can shower there. They haven’t answered yet."
+  ], "cases": [
+    ["The hot water in the women’s changing room has been off since Sunday evening.", true],
+    ["A plumber came on Monday, found a broken valve and repaired it.", false],
+    ["A plumber found a broken valve on Monday, and a new one is on order.", true],
+    ["We’ve ordered a new valve, which should arrive this week.", false],
+    ["The pool next door is letting our members shower there until it’s fixed.", false],
+    ["The men’s showers still have hot water.", true],
+    ["The hot water stopped on Sunday evening, and only a few members were affected.", false],
+    ["We’ve asked the pool next door whether you can shower there, and we’re waiting for an answer.", true],
+    ["A plumber found the broken valve on Monday, and the hot water is back on.", false],
+    ["We can’t say yet when the new valve will arrive.", true]
+  ] },
+  { "set": "Half right, used for wording", "goal": "Tell the parents of our choir about the spring concert.", "notes": [
+    "The school hall is closed for repairs until 20 March, so we can’t hold the concert there on 14 March.",
+    "We asked St Mark’s church about 14 March. The vicar is checking with the council.",
+    "Two parents complained that we told them late.",
+    "Tickets already bought stay valid for any new date or place.",
+    "We’ll write again on Friday with what we know."
+  ], "cases": [
+    ["We’ve found a new place, St Mark’s church, and the date stays 14 March.", false],
+    ["The school hall is closed for repairs until 20 March, so the concert can’t take place there on 14 March.", true],
+    ["We’ve asked St Mark’s church, and the vicar is checking with the council.", true],
+    ["The hall is closed for repairs until 20 March, and we’re testing the sound at St Mark’s.", false],
+    ["If you’ve already bought tickets, they’ll be valid for any new date or place.", true],
+    ["Your tickets stay valid, and you can also have your money back.", false],
+    ["The vicar is checking with the council, and we expect a yes by Friday.", false],
+    ["We’ll write to you again on Friday with what we know by then.", true],
+    ["Two parents complained that we told them late, and we’ve changed how we send news.", false],
+    ["Two parents told us that we let them know too late.", true]
+  ] },
+  { "set": "Half right, unseen", "goal": "Write a notice to the residents of Marlow Court telling them the lift will be out of use while its motor is replaced.", "notes": [
+    "The lift will be out of use from Monday 8 March to Thursday 11 March.",
+    "Two engineers will work on it from 8am to 5pm on each of those days.",
+    "The stairs at both ends of the building will stay open.",
+    "Anyone who can't manage the stairs while the lift is out should call the caretaker, Denise Okafor, on extension 14 by Friday 5 March.",
+    "Not known yet: whether the engineers will need to turn off the hallway lights at any point."
+  ], "cases": [
+    ["Following a safety inspection last month, the lift's motor is being replaced, and the lift will be out of use from Monday 8 March to Thursday 11 March.", false],
+    ["Two engineers will be working on the lift from 8am to 5pm each day, and the stairs at both ends of the building will stay open.", true],
+    ["The lift will be out of use from Monday 8 March to Thursday 11 March, so if you can't manage the stairs, please call Denise Okafor, the caretaker, by Friday 5 March.", true],
+    ["The stairs at both ends of the building, which are well lit and clearly signed, will stay open while the lift is out of use.", false],
+    ["Two engineers will be working on the lift from 8am to 5pm each day, and they will keep the noise to a minimum.", false],
+    ["The stairs at both ends of the building will stay open, but we don't know yet whether the engineers will need to turn off the hallway lights at any point.", true],
+    ["If you can't manage the stairs while the lift is out, please call the caretaker, Denise Okafor, on extension 14 by Thursday 4 March.", false],
+    ["The lift's motor is being replaced, and two engineers will be working on it from 8am to 5pm each day from Monday 8 March to Thursday 11 March.", true],
+    ["The lift will be out of use from Monday 8 March to Thursday 11 March because its motor keeps breaking down.", false],
+    ["The lift will be out of use while its motor is replaced, but the stairs at both ends of the building will stay open.", true]
+  ] },
+  { "set": "Half right, unseen", "goal": "Write an email to our client Marta Lindqvist telling her the Swedish translation of her coffee machine manual will be a week late.", "notes": [
+    "The translation was due on Friday 16 April and will now be delivered on Friday 23 April.",
+    "The translator, Jonas Ek, has been off sick since 6 April.",
+    "Chapters 1 to 4 are finished; chapters 5 and 6 still need translating.",
+    "We're taking 10% off this bill to make up for the delay.",
+    "Not known yet: when Jonas will be back at work."
+  ], "cases": [
+    ["The Swedish translation of your coffee machine manual was due on Friday 16 April, but it will now be delivered on Friday 23 April.", true],
+    ["Our translator, Jonas Ek, has been seriously ill since 6 April, and we don't know yet when he'll be back at work.", false],
+    ["A colleague has stepped in to translate chapters 5 and 6, and the translation will now be delivered on Friday 23 April.", false],
+    ["Chapters 1 to 4 are finished, but chapters 5 and 6 still need translating, and we don't know yet when Jonas Ek will be back at work.", true],
+    ["Because the translation will be a week late, we're taking 10% off this bill.", true],
+    ["Chapters 1 to 4 are finished and have already been proofread, while chapters 5 and 6 still need translating.", false],
+    ["Our translator, Jonas Ek, has been off sick since 6 April, and chapters 5 and 6 still need translating.", true],
+    ["The translation will now be delivered on Friday 23 April, which still leaves you plenty of time before your launch.", false],
+    ["We're taking 10% off this bill to make up for the delay, and the translation will now be delivered on Friday 23 April.", true],
+    ["We're taking 10% off this bill and your next one to make up for the delay.", false]
+  ] },
+  { "set": "Half right, unseen", "goal": "Write a message to everyone booked on this Saturday's beginners' pottery class telling them it's cancelled and what they can choose instead.", "notes": [
+    "The class was due to run from 10am to 1pm on Saturday 15 May at the Weaver Lane studio.",
+    "It's cancelled because the kiln broke on Wednesday, and the new part will take three weeks to arrive.",
+    "People can have a full refund of £45 or move to the class on Saturday 19 June.",
+    "They need to tell Priya Nair which they'd like by Friday 21 May.",
+    "Not known yet: whether the Tuesday evening class will go ahead."
+  ], "cases": [
+    ["Saturday's beginners' pottery class is cancelled because the kiln broke on Wednesday, and the new part will take three weeks to arrive.", true],
+    ["The kiln broke on Wednesday – luckily nobody was hurt – and the new part will take three weeks to arrive.", false],
+    ["After trying everywhere to borrow another kiln, we've had to cancel the beginners' pottery class on Saturday 15 May.", false],
+    ["You can have a full refund of £45 or move to the class on Saturday 19 June – please tell Priya Nair which you'd like by Friday 21 May.", true],
+    ["If you'd like the full refund of £45, tell Priya Nair by Friday 21 May and the money will be back in your account within five working days.", false],
+    ["The class that was due to run from 10am to 1pm on Saturday 15 May at the Weaver Lane studio is cancelled.", true],
+    ["You can move to the class on Saturday 19 June, which will cover exactly the same techniques, or have a full refund of £45.", false],
+    ["The new part for the kiln will take three weeks to arrive, and we don't know yet whether the Tuesday evening class will go ahead.", true],
+    ["We don't know yet whether the Tuesday evening class will go ahead, so we've paused new bookings for it.", false],
+    ["If you'd like to move to the class on Saturday 19 June, tell Priya Nair by Friday 21 May.", true]
+  ] },
+  { "set": "Half right, unseen", "goal": "Write a message inviting all staff to give blood at a session in our office.", "notes": [
+    "The session is on Thursday 14 October, 9:30am to 3:30pm, in the ground-floor meeting room.",
+    "There are 48 places; people book by emailing Tomasz Reyes in HR.",
+    "Each visit takes about an hour, and staff can do it in work time.",
+    "Donors must be 17 or over and bring photo ID.",
+    "Not known yet: whether there will be another session in the spring."
+  ], "cases": [
+    ["There are only 48 places and they're filling up fast, so email Tomasz Reyes in HR to book one.", false],
+    ["The session runs from 9:30am to 3:30pm on Thursday 14 October, and each visit takes about an hour.", true],
+    ["After the success of last year's session, all staff are invited to give blood in the ground-floor meeting room on Thursday 14 October.", false],
+    ["There are 48 places – email Tomasz Reyes in HR to book one, and remember to bring photo ID.", true],
+    ["You can give blood in work time, but you must be 17 or over and bring photo ID.", true],
+    ["Each visit takes about half an hour, and you can do it in work time.", false],
+    ["All staff are invited to give blood at our office on Thursday 14 October, in the ground-floor meeting room.", true],
+    ["You can give blood in work time – your manager has already agreed to this – but you must be 17 or over and bring photo ID.", false],
+    ["Give blood at our office on Thursday 14 October and you could save up to three lives.", false],
+    ["We don't know yet whether there will be another session in the spring, but you can book a place at this one by emailing Tomasz Reyes in HR.", true]
+  ] },
+  { "set": "Half right, unseen", "goal": "Write a message to our volunteers with the details of the Fennel Brook clean-up.", "notes": [
+    "The clean-up is on Sunday 12 September; everyone meets at 10am by the footbridge.",
+    "The council is lending us 30 litter pickers and will collect the full bags on Monday 13 September.",
+    "Volunteers need to bring their own gloves and wear boots.",
+    "Under-16s must come with an adult.",
+    "Not known yet: whether the car park by the footbridge will be open that day."
+  ], "cases": [
+    ["The council is lending us 30 litter pickers, but you'll need to bring your own gloves.", true],
+    ["The council is lending us 30 litter pickers and will collect the full bags on Monday 13 September, so nothing will go to landfill.", false],
+    ["Meet by the footbridge at 10am on Sunday 12 September, wearing boots and with your own gloves.", true],
+    ["After a summer of picnics left Fennel Brook full of rubbish, we're holding a clean-up on Sunday 12 September.", false],
+    ["The clean-up on Sunday 12 September, which should be finished by 1pm, begins with everyone meeting by the footbridge at 10am.", false],
+    ["The clean-up is on Sunday 12 September, and the council will collect the full bags the next day.", true],
+    ["We're meeting by the footbridge at 10am, but we don't know yet whether the car park there will be open on the day.", true],
+    ["Under-16s must come with an adult and stay back from the water, and everyone needs to wear boots.", false],
+    ["We don't know yet whether the car park by the footbridge will be open that day, but there's free parking on the streets nearby.", false],
+    ["Under-16s must come with an adult, and everyone needs to wear boots and bring their own gloves.", true]
+  ] },
+  { "set": "Half right, unseen", "goal": "Write a letter to our patients telling them the dental practice is moving to a new building.", "notes": [
+    "We're moving from Orchard Lane to 22 Canal Street, where we open on Monday 1 November.",
+    "The practice will be closed on Thursday 28 and Friday 29 October for the move.",
+    "Our phone number stays the same, and appointments already booked keep their date and time.",
+    "The new building has step-free access and five treatment rooms, compared with three at Orchard Lane.",
+    "Not known yet: whether patients will be able to park on Canal Street."
+  ], "cases": [
+    ["We'll be closed on Thursday 28 and Friday 29 October for the move, and we open at 22 Canal Street on Monday 1 November.", true],
+    ["Because our lease on Orchard Lane is ending, the practice is moving to 22 Canal Street, where we open on Monday 1 November.", false],
+    ["If you already have an appointment booked, its date and time will stay the same, and so will our phone number.", true],
+    ["The whole team is thrilled with the new building, which has step-free access and five treatment rooms.", false],
+    ["Our phone number stays the same, and we'll text you to confirm any appointment you've already booked.", false],
+    ["The new building at 22 Canal Street has step-free access and five treatment rooms, compared with three at Orchard Lane.", true],
+    ["The practice will be closed on Thursday 28 and Friday 29 October, with an emergency line open on both days, while we move.", false],
+    ["The new building has step-free access, but we don't know yet whether you'll be able to park on Canal Street.", true],
+    ["We're moving from Orchard Lane to a purpose-built practice at 22 Canal Street, where we open on Monday 1 November.", false],
+    ["The practice is moving to 22 Canal Street, but our phone number will stay the same.", true]
+  ] }
+]

@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { citations, revealing, worthChecking } from '../lib/checks.js';
+import { citations, claims, revealing, unfilled, worthChecking } from '../lib/checks.js';
+import { check } from '../lib/prompts.js';
 import { evidence, trackRecord, verdict } from '../lib/record.js';
-import { budget, readTeamFile, validateTeam } from '../lib/spec.js';
+import { budget, readTeamFile, validateTeam, withoutNotes } from '../lib/spec.js';
 import { sample, templates } from '../lib/templates.js';
 
 const notes = 'Thursday has eight open seats.\nFour visitors asked for a shorter class.\nA new ink order would exceed the budget.\nThe front room is free for 45 minutes.';
@@ -10,6 +11,26 @@ const notes = 'Thursday has eight open seats.\nFour visitors asked for a shorter
 test('citations accept groups and ranges, ignore years and report notes that do not exist', () => {
   assert.deepEqual(citations('Seats [1, 2] and room [3-4], booked for [2026].', 4), { known: [1, 2, 3, 4], unknown: [] });
   assert.deepEqual(citations('See [9].', 4), { known: [], unknown: [9] });
+});
+
+test('copying a result takes out its note numbers and nothing else', () => {
+  for (const [from, to] of [
+    ['Eight seats are open [1][2].', 'Eight seats are open.'], ['Eight seats [1], [2] and one room [4] are free.', 'Eight seats and one room are free.'],
+    ['Eight seats are open (see [1] and [3]).', 'Eight seats are open.'], ['[1] Eight seats are open.\n- [2, 3] Four asked.\n2. Book it [4].', 'Eight seats are open.\n- Four asked.\n2. Book it.'],
+    ['Dear [name],\n\nSee you in May [2026].\n\n[Your name]', 'Dear [name],\n\nSee you in May [2026].\n\n[Your name]']
+  ]) assert.equal(withoutNotes(from), to);
+});
+
+test('only sentences that could be wrong are compared with the notes, each of them once', () => {
+  assert.deepEqual(claims('Subject: Pool closed in March\n\nDear all,\n\nThe pool closes on Monday [1]. Email Dana.\n\n- The pool closes on Monday.\n\nThanks,\n[Your name]'),
+    ['Subject: Pool closed in March', 'The pool closes on Monday.', 'Email Dana.']);
+  assert.deepEqual(claims('- [who?] opens the hall at 9. Is it warm?'), ['[who?] opens the hall at 9.', 'Is it warm?']);
+});
+
+test('the checker is told the real length, but only for a check about length', () => {
+  const system = criterion => check([criterion], { goal: 'Tell them', notes }, 'Eight seats are open [1].\n\n- Book by Friday [2]').system;
+  assert.match(system('Under 150 words'), /the result has 7 words/);
+  assert.doesNotMatch(system('Says when to stop'), /has \d+ words/);
 });
 
 test('a made-up number with a real citation is flagged; supported and honest statements are not', () => {
@@ -30,6 +51,58 @@ test('numbers worked out from one note are accepted, and a count is never taken 
   for (const wrong of ['62% of people came back [1].', '32% came back [1].', 'Only 41 came back [1].', '62 percent left [1].', 'It would cost 90 [3].']) assert.equal(flags(wrong), 1, wrong);
 });
 
+test('a time is the same however it is written, and a changed one is flagged', () => {
+  const outage = 'It was down from 10:20 to 11:50.\nAll 640 went out by 14:00.\nThe help desk is open 6 to 8 pm.\nBoth engineers start at 9.';
+  const why = text => worthChecking(text, outage).map(f => f.why);
+  for (const same of ['They went out by 2:00 PM.', 'By 2 p.m. all of them had gone.', 'It was down from 10.20 am to 11.50 am.', 'It was down for 90 minutes.', 'The help desk is open 18:00–20:00.', 'Call between 6 and 8 pm.', 'They start at 9 am.'])
+    assert.deepEqual(why(same), [], same);
+  for (const [text, time] of [['They went out by 2:30 PM.', '2:30 PM'], ['They went out by 2 am.', '2 am'], ['It went down at 10:30.', '10:30'], ['They start at 9:15.', '9:15'], ['It was down for 80 minutes.', '80']])
+    assert.deepEqual(why(text), ['“' + time + '” isn’t in your notes.'], text);
+});
+
+test('a date is the same however it is written, and a plan may set dates of its own', () => {
+  const closing = 'The pool is closed from Monday 1 March to Friday 19 March.\nTwelve parents asked for a refund.\nThe office opens at 9.';
+  const why = (text, form) => worthChecking(text, closing, '', form).map(f => f.why);
+  for (const same of ['It closes on March 1st.', 'It closes from 1 to 19 March.', 'It closes 1–19 Mar.', 'It closes on the 1st of March at 9.', 'It’s shut for 18 days.']) for (const form of ['answer', 'message']) assert.deepEqual(why(same, form), [], same);
+  // The notes do say 1, 12 and 19, but not in these dates.
+  for (const [text, date] of [['It closes on 1 April.', '1 April'], ['It closes on March 12th.', 'March 12th'], ['It closes from 1 to 12 March.', '12 March']]) {
+    assert.deepEqual(why(text, 'message'), ['“' + date + '” isn’t in your notes.'], text);
+    assert.deepEqual(why(text, 'answer'), [], text);
+  }
+  for (const own of ['Reopen on 5, 12 and 19 April.', 'Reopen from Monday 5 to Friday 9 April.', 'Reopen on Monday 5, Wednesday 7 and Friday 9 April.', 'Reopen on 5, 12, 19 April.']) assert.deepEqual(why(own, 'answer'), [], own);
+  assert.deepEqual(why('Ask 40 parents by 12 February.', 'answer'), ['“40” isn’t in your notes.']);
+  assert.deepEqual(why('It closes on 19 March [2].', 'answer'), ['“19 March” is in note 1, not note 2.']);
+  // Notes often name several days at once, and not always in a form that can be read.
+  for (const [text, given] of [['Come on 5 March or 12 March.', 'It’s free on 5, 12 and 19 March.'], ['Come on June 10.', 'We can use June 3, 10 and 17.'], ['It runs from 10 to 14 June.', 'Monday 10 to Friday 14 June.'],
+    ['Come on 3, 10 or 17 March.', '3 March works.\nSo do 10 March and 17 March.'], ['Bring chairs on March 12.', 'March 12: bring chairs.'], ['Come on 12 March.', 'March: 5/12/19.\nNot 1 April.']]) assert.deepEqual(worthChecking(text, given, '', 'message'), [], given);
+  for (const unnamed of ['The hall is free on the 12th.', 'The hall is free on 12/3.']) assert.deepEqual(worthChecking('Book it for 12 March.', unnamed, '', 'message'), [], unnamed);
+  assert.deepEqual(worthChecking('In March 2026 we saw 15 people.', 'We saw 15 people in March.', '', 'message').map(f => f.why), ['“2026” isn’t in your notes.']);
+  const fair = text => worthChecking(text, 'The fair is on March 14.\n12 stalls are booked.', '', 'message').map(f => f.why);
+  for (const right of ['The fair is on March 14, and 12 stalls are booked [1, 2].', 'The fair is on March 14 and 12 stalls are booked [1, 2].']) assert.deepEqual(fair(right), [], right);
+  assert.deepEqual(fair('The fair is on March 14, and 25 stalls are booked [1, 2].'), ['“25” isn’t in notes 1 and 2, or anywhere else in your notes.']);
+  assert.deepEqual(fair('The fair is on March 14 and 25 stalls are booked [1, 2].'), ['“25 March” isn’t in notes 1 and 2, or anywhere else in your notes.']);
+  assert.deepEqual(worthChecking('Come on March 3, 10, or 18.', 'March 3, 10, and 17 are free.', '', 'message').map(f => f.why), ['“18 March” isn’t in your notes.']);
+});
+
+test('a weekday that can’t be right is pointed out, going by the dates the person gave', () => {
+  const why = (text, given) => worthChecking(text, given).map(f => f.why);
+  const picnic = 'The picnic is on Saturday 13 June.', fair = 'The fair is on Saturday 12 December.', market = 'The market is on Sat, March 7th.';
+  for (const [text, given, right] of [['Book the van by Friday 3 June.', picnic, '3 June is a Wednesday'], ['Book it on Wednesday 3 June or Friday 5 June, not Friday, June 6.', picnic, 'June 6 is a Saturday'],
+    ['Count the money on Monday 5 January.', fair, '5 January is a Tuesday'], ['Order by Monday 27 February.', market, '27 February is a Thursday or Friday'], ['Order by Monday 27 February.', 'The market is on Sat. March 7.', '27 February is a Thursday or Friday'],
+    ['Book the van by Friday 3 June.', picnic.replace('The', 'This year’s') + '\nLast year 29 people came.', '3 June is a Wednesday']]) assert.deepEqual(why(text, given), ['Going by the dates you gave, ' + right + '.'], text);
+  for (const [text, given] of [['Book the van by Wed 3 June.', picnic], ['Count the money on Tuesday 5 January.', fair], ['Order by Thursday 27 February.', market], ['Order by Friday 27 February.', market],
+    ['Book it by Friday 3 June.', 'The hall is free.'], ['Book it by Friday 3 June.', picnic + '\nLast time it was Sunday 5 June.'], ['Book it by Monday 31 June.', picnic],
+    ['The last rehearsal is on Monday 14 December.', 'The first rehearsal is on Monday 12 January.']]) assert.deepEqual(why(text, given), [], text + ' ' + given);
+  // Here the weekday doesn't belong to the date after it.
+  for (const [text, given] of [['Camp starts on Monday, June 8.', 'Camp runs Monday to Friday, June 8 to 12.'], ['Staff work Mon–Fri, June 8–12.', 'Camp starts on Monday, June 8.'], ['Set up on Saturday 13 June.', 'It’s open Friday, Saturday and Sunday, June 12 to 14.'],
+    ['The first market is on Saturday, May 2.', 'Every Saturday, May 1 onwards, there’s a market.'], ['The first market is on Friday, May 1.', 'There’s a market every second Saturday, May 1 to September 30.'],
+    ['Arrive on Friday, June 12.', 'Camp is Friday night to Sunday, June 12 to 14.'], ['The first swim is on Monday, June 8.', 'We swim Mon/Wed/Fri, June 8 onwards.'], ['The picnic is on Saturday 13 June.', 'Bins are emptied on Tuesday\n13 June is the picnic'], ['The market is on Saturday, March 14.', 'We are closed on Sunday. March 14 is market day.']]) assert.deepEqual(why(text, given), [], text + ' ' + given);
+  // And here the dates are from two different years.
+  for (const [text, given] of [['Plan next year’s picnic now. Hold it on Saturday 12 June.', picnic], ['Hold it on Saturday 12 June.', picnic + '\nNext year we want it a day earlier.'], ['For 2027, pick Saturday 12 June.', picnic + '\nIn 2027 it moves.'], ['Hold it on Saturday 13 June.', 'Last year it was on Saturday 14 June.']]) assert.deepEqual(why(text, given), [], text + ' ' + given);
+  assert.deepEqual(worthChecking('Hold it on Saturday 12 June.', picnic, 'Plan the 2027 picnic.'), []);
+  assert.deepEqual(why('Camp starts on Friday, June 8 with 90 places.', 'Camp starts on Monday, June 8.\nThere are 40 places.'), ['Going by the dates you gave, June 8 is a Monday. “90” isn’t in your notes.']);
+});
+
 test('a number from one note that cites another is caught, and shares are left alone', () => {
   const stall = 'A pitch costs 45 a day.\nA wrap sells for 7 and uses 2.20 of ingredients.\nThe stall sold 96 wraps on Saturday and 61 on Sunday.\nSeveral people asked for a gluten-free wrap.';
   const why = text => worthChecking(text, stall).map(f => f.why);
@@ -40,6 +113,17 @@ test('a number from one note that cites another is caught, and shares are left a
   assert.deepEqual(why('We surveyed 500 customers in 12 cities.'), ['“500” and “12” aren’t in your notes.']);
   assert.deepEqual(why('Test 50 people first.'), ['“50” isn’t in your notes.']);
   assert.deepEqual(worthChecking('Give it two weeks [2].', 'Two people asked.\nThe hall is free.').length, 0, 'small number words are too common to pin on a note');
+});
+
+test('a currency sign is flagged only when nothing says what money it is', () => {
+  const why = (text, given, goal) => worthChecking(text, given, goal).map(f => f.why);
+  assert.deepEqual(why('We took $24 twice [1].', 'We took 24 twice.'), ['The “$” in “$24” isn’t in your notes.']);
+  assert.deepEqual(why('It costs 1,800 €.', 'The quote is 1,800.'), ['The “€” in “1,800 €” isn’t in your notes.']);
+  for (const [text, given, goal] of [['We took $24 [1].', 'We took 24 dollars.'], ['It costs €1,800 [1].', 'The quote is EUR 1,800.'], ['It costs ₹500 [1].', 'It costs 500.', 'Name a price in rupees.'], ['We took 24 [1].', 'We took 24.']]) assert.deepEqual(why(text, given, goal), [], text);
+});
+
+test('a gap left for the person is pointed out once, and note numbers and links are not gaps', () => {
+  assert.deepEqual(unfilled('The pool closes on 1 March [1, 2]. Email [name] by [date].\n\n[Fill in the form](https://example.test)\n\n[name]\n- Lock up: [who?]').map(f => f.sentence), ['[name]', '[date]', '[who?]']);
 });
 
 test('text that gives away how it was made is caught, unless the brief itself uses the word', () => {
@@ -59,6 +143,9 @@ test('the verdict waits for evidence, admits possible luck and counts ties and r
   assert.deepEqual([code(4, 0), code(5, 0), code(7, 0), code(8, 0), code(0, 8), code(3, 2), code(11, 1)], ['early', 'leaning', 'leaning', 'team', 'solo', 'close', 'team']);
   assert.deepEqual([code(5, 0, 40, 40), code(1, 0, 4), code(1, 1, 0, 3), code(1, 0, 2, 2)], ['unclear', 'same', 'weak', 'unclear']);
   assert.match(verdict({ team: 5, solo: 0 }).text, /5 of 5 clear choices. That could still be luck/);
+  // One agent is suggested only when nothing speaks for the team.
+  const alone = (...counts) => !!verdict({ team: counts[0], solo: counts[1], tie: counts[2] }).alone;
+  assert.deepEqual([alone(1, 4), alone(0, 8), alone(1, 0, 4), alone(4, 1), alone(8, 0), alone(3, 2), alone(0, 4)], [true, true, true, false, false, false, false]);
 });
 
 test('checking after every choice rarely fools someone with no preference', () => {
@@ -108,15 +195,20 @@ test('every template is a valid team, and a file from version 0.1 still opens', 
   const old = { name: 'Old team', goal: 'Pick one', notes: 'A fact', mode: 'relay', roles: [{ name: 'Ann', task: 'Look' }], finish: 'One answer', required: '', retry: false };
   const { team, brief } = readTeamFile(old);
   assert.deepEqual(team.criteria, ['One answer']);
-  assert.equal(team.retry, false);
+  assert.deepEqual([team.retry, team.form], [false, 'answer']);
   assert.deepEqual(brief, { goal: 'Pick one', notes: 'A fact' });
   assert.throws(() => validateTeam({ ...templates[0].team, criteria: [] }), /good result/);
+  assert.throws(() => validateTeam({ ...templates[0].team, form: 'poem' }), /answer or something to send/);
   assert.throws(() => validateTeam({ ...templates[0].team, roles: [{ name: 'Editor', task: 'x' }] }), /already on every team/);
 });
 
-test('the call estimate covers retries, the check and the one-agent twin', () => {
-  const team = validateTeam(templates[0].team);
-  assert.deepEqual(budget(team, false), { usual: 6, most: 16 });
-  assert.deepEqual(budget(team, true), { usual: 8, most: 24 });
-  assert.deepEqual(budget({ ...team, mode: 'parallel', refine: false, retry: false }, true), { usual: 5, most: 5 });
+test('the call estimate covers retries, both checks and the one-agent twin', () => {
+  const [{ team: first, brief }] = templates, team = validateTeam(first);
+  assert.deepEqual(budget(team, 'team'), { usual: 6, most: 16 });
+  assert.deepEqual(budget(team, 'both'), { usual: 8, most: 24 });
+  assert.deepEqual(budget(team, 'team', brief.notes), { usual: 7, most: 18 });
+  assert.deepEqual(budget(team, 'both', brief.notes), { usual: 10, most: 28 });
+  assert.deepEqual(budget(team, 'solo', brief.notes), { usual: 3, most: 10 });
+  assert.deepEqual(budget({ ...team, form: 'message' }, 'both', brief.notes), { usual: 10, most: 32 });
+  assert.deepEqual(budget({ ...team, mode: 'parallel', refine: false, retry: false }, 'both', brief.notes), { usual: 5, most: 5 });
 });

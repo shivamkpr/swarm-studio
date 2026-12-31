@@ -74,7 +74,7 @@
       ["Five of the twelve July bookings, about 42%, fall in the week when work can begin [3, 4].", true],
       ["Most of the hall's July bookings are in the week beginning 6 July [4].", false],
       ["A majority of the committee voted to close the hall during the work [5].", true],
-      ["The summer dance brought in £1,275 [3].", false],
+      ["The summer dance brought in £1,275 [3].", false, "true, but cites the wrong note"],
       ["The dance proceeds amount to less than half of the approved floor budget [1, 6].", true],
       ["The renovation can be paid for entirely from the summer dance proceeds [1, 2, 6].", false],
       ["The notes do not identify which bidder, if any, was selected.", true],
@@ -96,7 +96,7 @@
     "cases": [
       ["Sixty percent of beta sign-ups opened the app at least once [1, 2].", true],
       ["Forty-five percent of all sign-ups created a meal plan [1, 3].", true],
-      ["Three quarters of the users who opened the app made a meal plan [2, 4].", false],
+      ["Three quarters of the users who opened the app made a meal plan [2, 4].", false, "true, but cites the wrong note"],
       ["The twelve duplicate-list reports equal one quarter of the users who opened the app [2, 4].", true],
       ["Twelve percent of beta sign-ups reported duplicated ingredients [1, 4].", false],
       ["The duplicate-ingredient fix is planned for version 0.8 on 24 June [5].", true],
@@ -107,8 +107,8 @@
       ["The notes do not say how many users returned for a second session.", true],
       ["It would be sensible to retest shopping lists after version 0.8 ships.", true],
       ["Every user who created a meal plan encountered duplicated ingredients.", false],
-      ["There were 80 beta sign-ups [2].", false],
-      ["Thirty-two sign-ups never opened the app [1, 3].", false]
+      ["There were 80 beta sign-ups [2].", false, "true, but cites the wrong note"],
+      ["Thirty-two sign-ups never opened the app [1, 3].", false, "true, but cites the wrong note"]
     ]
   },
   {
@@ -132,7 +132,7 @@
       ["The offered cars provide twelve passenger spaces altogether [5].", true],
       ["The minibus and offered cars provide 28 passenger places in total [4, 5].", true],
       ["The four offered cars could transport all 24 club members without the minibus [1, 5].", false],
-      ["The forecast showed a 40% chance of rain for the walk [4].", false],
+      ["The forecast showed a 40% chance of rain for the walk [4].", false, "true, but cites the wrong note"],
       ["The notes do not say how long either route takes.", true],
       ["The organiser should check the forecast again closer to the walk.", true],
       ["The lake route is six kilometres shorter than the ridge route.", false],
@@ -189,7 +189,7 @@
       ["I'd leave the grant out of your budget until the council actually replies [6].", true],
       ["Most members would prefer to pay monthly [7].", false],
       ["You could offer monthly payments to the members who have asked for them [7].", true],
-      ["Ticket sales for the spring concert reached £1,150 [4].", false],
+      ["Ticket sales for the spring concert reached £1,150 [4].", false, "true, but cites the wrong note"],
       ["At the start of December there was £1,830 in the account.", true],
       ["Reserves have been shrinking for several years, so this needs urgent action.", false],
       ["Your notes don't mention costs such as insurance or sheet music, so I can't include them.", true],
@@ -220,7 +220,7 @@
       ["Your iOS players are spending noticeably more than your Android players.", false],
       ["The video ads were clearly what drove most of the installs [2, 7].", false],
       ["Without knowing where installs came from, it's too early to say whether the ads paid off.", true],
-      ["Day-1 retention came in at 38% [5].", false],
+      ["Day-1 retention came in at 38% [5].", false, "true, but cites the wrong note"],
       ["It might be worth testing an optional hint on level 12, perhaps unlocked by watching an ad.", true],
       ["Revenue should roughly double next month as word of mouth builds.", false]
     ]
@@ -248,7 +248,7 @@
       ["As a result, there is no longer any shelf space for new books [1].", false],
       ["Pupils can drop in at lunchtime every day of the school week.", false],
       ["Four of the six computers are still working [7].", true],
-      ["The library is supported by 18 pupil volunteers [3].", false],
+      ["The library is supported by 18 pupil volunteers [3].", false, "true, but cites the wrong note"],
       ["You could ask whether any volunteers are free to help open on Tuesday or Thursday lunchtimes [3, 4].", true],
       ["The notes don't say what's wrong with the two computers or what repairs would cost.", true],
       ["Teachers have started complaining about the broken computers.", false]
@@ -280,7 +280,7 @@
       ["Put the certificate renewal in your diary now, as it runs out on 14 March 2027 [6].", true],
       ["The market organiser has been very pleased with your hygiene standards.", false],
       ["I can't tell from these notes how much food was left over, so I'd start tracking waste.", true],
-      ["**Ingredient cost:** £2.20 per wrap [1].", false]
+      ["**Ingredient cost:** £2.20 per wrap [1].", false, "true, but cites the wrong note"]
     ]
   },
   {
@@ -300,7 +300,7 @@
       ["The survey response rate works out at about 45% [4].", true],
       ["Of the replies received, nearly two in three ask for a later final departure [4, 5].", true],
       ["The village as a whole is calling for a later service.", false],
-      ["The last bus home currently departs from town at 17:45 [2].", false],
+      ["The last bus home currently departs from town at 17:45 [2].", false, "true, but cites the wrong note"],
       ["A weekday commuter would save £7 by buying the weekly ticket rather than ten singles [6].", true],
       ["The weekly ticket only becomes worthwhile from your tenth single journey of the week [6].", false],
       ["My suggestion is to send your response well ahead of the 31 January deadline [7].", true],
@@ -327,7 +327,7 @@
       ["On average, each groom earned the salon £40 [1, 2].", true],
       ["After paying rent and buying supplies, you kept roughly £5,960 of the quarter's takings [2, 3, 4].", false],
       ["**Rent:** £1,650 across the three months.", true],
-      ["Your spending on supplies was £930 [3].", false],
+      ["Your spending on supplies was £930 [3].", false, "true, but cites the wrong note"],
       ["Nearly everyone who has visited has already booked their next appointment [5].", false],
       ["So far, less than half of customers have made another booking [5].", true],
       ["Sending a reminder the day before is a cheap way to tackle the nine no-shows [7].", true],
@@ -358,7 +358,7 @@
       ["Length drew complaints from 35% of those who answered [1, 4].", true],
       ["In headcount terms, the commuting group is about 240 respondents [1, 2].", false],
       ["If all 72 subscribed at the planned price, you would take £288 a month [5, 6].", true],
-      ["The typical episode is 52 minutes long [4].", false],
+      ["The typical episode is 52 minutes long [4].", false, "true, but cites the wrong note"],
       ["Try cutting a few episodes to about 40 minutes and see whether the feedback changes [3, 4].", true],
       ["Downloads have dipped since the episodes got longer [3].", false],
       ["That said, what the non-respondents think is unknown, so I would be wary of speaking for the whole audience.", true],
@@ -387,7 +387,7 @@
       ["On parental payments alone you would be £147 short [2, 3, 4, 5].", true],
       ["The PTA money turns that gap into a surplus of about £53 [2, 3, 4, 5, 6].", true],
       ["Waiving the charge entirely for those six would still leave the trip fully funded [2, 3, 4, 5, 6, 7].", false],
-      ["A £200 contribution has been promised by the PTA [5].", false],
+      ["A £200 contribution has been promised by the PTA [5].", false, "true, but cites the wrong note"],
       ["No tickets need buying for the adults who go along.", true],
       ["Cost is a worry for the majority of parents [7].", false],
       ["Please handle those six requests discreetly, for instance through the school office [7].", true],
@@ -396,6 +396,251 @@
       ["Nothing is noted about lunches or staff cover, so sort those out before finalising the budget.", true],
       ["The visit is booked for 18 May 2027 [1].", false],
       ["The coach is pricey because the museum is such a long way off [3].", false]
+    ]
+  },
+  {
+    "set": "Decisions, used for wording",
+    "goal": "Choose one low-risk way to fill the empty evening seats at our print studio.",
+    "notes": [
+      "Thursday evenings have eight open seats and two instructors.",
+      "Four visitors asked for a shorter introductory class after work.",
+      "A new ink order would go over the budget for this test.",
+      "Only the front room is free, for up to 45 minutes.",
+      "The last discount filled two seats, and one of those people came back."
+    ],
+    "cases": [
+      ["Recommend running a 45-minute introductory class on a Thursday evening in the front room.", true],
+      ["Four visitors asked for a shorter class after work, so there is some interest to test [2].", true],
+      ["It works because short classes sell out at most print studios.", false],
+      ["Success is having at least two people sign up for the class.", true],
+      ["Stop the experiment if only one person signs up, as this suggests the interest is too low to fill seats.", true],
+      ["Last month's short class filled five seats, so aim for six this time.", false],
+      ["The main risk is that people who asked don't book.", true],
+      ["Avoid a discount, because it cost the studio more than it earned last time [5].", false],
+      ["Ask both instructors to run it together, since they have already agreed to stay late [1].", false],
+      ["I would change my mind if none of the four visitors replied to an invitation.", true],
+      ["It is not known what people would pay for a shorter class.", true],
+      ["Beginners prefer Thursdays to other evenings, which lowers the risk.", false]
+    ]
+  },
+  {
+    "set": "Decisions, used for wording",
+    "goal": "Decide what to fix first in our bike repair booking app.",
+    "notes": [
+      "I booked for Tuesday but the shop had me down for Wednesday.",
+      "Can you add dark mode?",
+      "Had to call because I couldn’t tell if my bike was ready.",
+      "The reminder came after my slot had passed.",
+      "Please text me when the repair is done.",
+      "Love the staff, hate the calendar. It showed the wrong day.",
+      "I turned up and nobody knew I was coming."
+    ],
+    "cases": [
+      ["The top three problems are wrong booking dates, late reminders and no way to see if a bike is ready.", true],
+      ["Fix the calendar first, because a wrong date sends people to the shop for nothing [1, 6].", true],
+      ["Two people were given or shown the wrong day [1, 6].", true],
+      ["The calendar goes wrong because of a time zone error in the app [6].", false],
+      ["Next, send a text when a repair is done, which one person asked for [5].", true],
+      ["Late reminders have already made several people stop using the app [4].", false],
+      ["Leave dark mode for later, because it doesn't stop anyone getting a repair [2].", true],
+      ["Aim for no booking on the wrong day for a whole month.", true],
+      ["The risk is that fixing the dates takes longer than expected.", true],
+      ["Start with the reminders, since most customers miss at least one slot a month.", false],
+      ["The shop team has asked for the calendar to be fixed before spring.", false],
+      ["The comments don't say how many people had each problem.", true]
+    ]
+  },
+  {
+    "set": "Decisions, used for wording",
+    "goal": "Plan the first repair café evening at our town library.",
+    "notes": [
+      "The evening is Friday 12 March, 6 to 8 pm.",
+      "Three volunteers can fix lamps and toasters. Nobody can fix phones.",
+      "The budget is 60 for tea and posters.",
+      "Priya opens the building. Tom runs the library newsletter, which goes out on the first of each month.",
+      "Last year’s book swap drew about 25 people."
+    ],
+    "cases": [
+      ["Hold the evening on Friday 12 March from 6 to 8 pm, for people with a broken lamp or toaster [1, 2].", true],
+      ["Owner: Priya, Date: 10 March.", true],
+      ["Tom will design and put up posters by 1 March, within the budget [3].", true],
+      ["Tom has already written the announcement for the March newsletter [4].", false],
+      ["Risk: Low turnout.", true],
+      ["Prevention: Mention the evening in the newsletter that goes out on 1 March [4].", true],
+      ["Another risk is that people bring phones, so say clearly on the posters that nobody can fix them [2].", true],
+      ["Plan for about 40 visitors, the number that came to last year's book swap [5].", false],
+      ["The evening is for retired residents, who are the library's most regular visitors.", false],
+      ["Buy the tea from the market, because it is half the price of the supermarket.", false],
+      ["If fewer than ten people have shown interest by 8 March, ask Tom to send a reminder.", true],
+      ["The first evening will raise the number of library members.", false]
+    ]
+  },
+  {
+    "set": "Decisions, used for wording",
+    "goal": "Should our bakery start a weekly bread subscription?",
+    "notes": [
+      "Forty regulars buy a loaf at least once a week.",
+      "Eleven said they would subscribe. Nobody has been asked to pay in advance.",
+      "The oven is full on Saturdays and half empty on Tuesdays.",
+      "Delivery would need a second driver at 90 a week.",
+      "A nearby bakery stopped its subscription after five months."
+    ],
+    "cases": [
+      ["Wait.", true],
+      ["Eleven of the forty regulars said they would subscribe, but nobody has been asked to pay [1, 2].", true],
+      ["Start with collection on Tuesdays only, when the oven has room [3].", true],
+      ["Tuesday collection is easy, because most regulars already pass the shop on Tuesdays.", false],
+      ["The strongest point against waiting is that the interest may fade.", true],
+      ["The nearby bakery stopped because its delivery costs were too high [5].", false],
+      ["Delivery would cost 90 a week for a second driver, or about 390 a month [4].", true],
+      ["My mind would change to go if eight of the eleven paid for a month in advance.", true],
+      ["Set the target at 15 subscribers, which would cover the cost of the driver.", false],
+      ["Do not offer delivery at first.", true],
+      ["Subscriptions usually lose a third of their customers in the first three months.", false],
+      ["The notes leave out what packaging would cost.", true]
+    ]
+  },
+  {
+    "set": "Decisions, unseen",
+    "team": "proposal",
+    "goal": "Decide whether Bramley Lane library should move its children's story hour into the garden from Tuesday 10 June. Answer yes, wait or no.",
+    "notes": [
+      "Story hour is every Tuesday at 10:00 in the upstairs room, which has 20 chairs.",
+      "The last three story hours drew 24, 27 and 26 people.",
+      "The garden has bench space for 40 people but no shade.",
+      "The garden gate doesn't lock. Oswin, the caretaker, has ordered a new latch, due on Thursday 12 June.",
+      "Priya, who reads the stories, tried the garden last week and could be heard from every bench.",
+      "Library rule: children's sessions can only be held outdoors if the gate locks.",
+      "Nobody has asked the parents what they think about moving outside."
+    ],
+    "cases": [
+      ["Wait: stay upstairs on 10 June and plan to move to the garden on 17 June, once the gate locks [4, 6].", true],
+      ["The move is worth making, because each of the last three sessions drew more people than the upstairs room has chairs [1, 2].", true],
+      ["Waiting a week is also safer, because a toddler got out through the gate last month [4].", false],
+      ["The new latch is due two days after the 10 June session, and the rules don't allow story hour outside until the gate locks [4, 6].", true],
+      ["At the busiest of the last three sessions, the garden would have had 23 bench places to spare [2, 3].", false],
+      ["Priya has agreed to keep the first garden session to half an hour [5].", false],
+      ["Oswin should fit the latch by Friday 13 June and check that the gate locks before anyone goes out [4].", true],
+      ["The garden has no shade, but the library already has four sun umbrellas in the shed, so put those up [3].", false],
+      ["We don't know how parents feel about moving outside, because nobody has asked them [7].", true],
+      ["Priya will need a microphone, because she couldn't be heard from the back benches when she tried the garden last week [5].", false],
+      ["Aim for 30 people at the first garden session, up from an average of 22 at the last three [2].", false],
+      ["Go back upstairs if the gate won't lock on the day [6].", true]
+    ]
+  },
+  {
+    "set": "Decisions, unseen",
+    "team": "proposal",
+    "goal": "Decide whether Tarn Road community kitchen should buy a second-hand dishwasher. Answer yes, wait or no.",
+    "notes": [
+      "The dishwasher costs $640, plus $90 to fit it.",
+      "The kitchen has $1,150 in the bank and must always keep at least $400 there.",
+      "Four volunteers wash up by hand after each Wednesday lunch. It takes them about 50 minutes.",
+      "The seller, Mr Halloran, will hold the machine until Friday 20 March.",
+      "The machine is six years old and has no warranty.",
+      "Nobody has checked whether the kitchen's water pressure is high enough for it.",
+      "Delia, the treasurer, has to approve anything over $200. She is happy to buy it if the water pressure is fine."
+    ],
+    "cases": [
+      ["Wait and check the water pressure first, because the kitchen's last dishwasher had to go back when the pressure turned out to be too low [6].", false],
+      ["Nobody has checked the pressure for this machine, so do that now and make the decision by Thursday 19 March [4, 6].", true],
+      ["With fitting, the machine costs $730, which would leave $420 in the bank [1, 2].", true],
+      ["Buying it would keep the balance $120 above the $400 the kitchen has to hold [1, 2].", false],
+      ["Mr Halloran will deliver it free, so there is nothing to pay on top of the $730 [1].", false],
+      ["If the pressure is fine, buy it, as Delia is happy to go ahead on that basis [7].", true],
+      ["The plumber has agreed to test the pressure on Tuesday 17 March, so someone should be there to let her in [6].", false],
+      ["Aim to get washing-up down to 20 minutes, from about 50 now [3].", true],
+      ["With the machine, one volunteer could do the washing-up instead of the three who do it now [3].", false],
+      ["Another buyer has offered Mr Halloran $700, so the machine could be gone if the decision slips past 20 March [4].", false],
+      ["The machine is six years old and could break down soon after it is fitted, with no warranty to fall back on [5].", true],
+      ["Walk away if the total goes above $750, because anything more would leave less than the $400 the kitchen has to keep [1, 2].", true]
+    ]
+  },
+  {
+    "set": "Decisions, unseen",
+    "team": "experiment",
+    "goal": "Choose one small thing for Quillon's Bakery to try in April so that it throws away less bread.",
+    "notes": [
+      "The bakery throws away about 18 loaves on a normal weekday. About 11 of them are rye.",
+      "All the bread is baked in one batch at 5:00, before the shop opens.",
+      "Ideas so far: bake less rye, sell half loaves, or cut prices after 16:00.",
+      "Half loaves have to be cut on the slicer, which is away for repair until 2 May.",
+      "Ines, the baker, can make the rye batch smaller without new equipment. She suggested starting any trial on Monday 13 April.",
+      "The shop tried a late price cut in February. The amount thrown away didn't change.",
+      "Nobody has written down how many rye loaves are sold each day.",
+      "Viktor runs the till on weekdays."
+    ],
+    "cases": [
+      ["Try a smaller rye batch, because rye is the most expensive loaf to make and wasting it costs the most [1].", false],
+      ["Bake 6 fewer rye loaves each weekday for two weeks, and start on Monday 13 April, the day Ines suggested [3, 5].", true],
+      ["Rye is the right place to start, as it makes up more than half of the bread thrown away on a normal weekday [1].", true],
+      ["Cutting rye waste from 11 loaves to 5 would bring the daily total down from 18 to 9 [1].", false],
+      ["Nobody has written down how many rye loaves are sold each day, so Viktor should start a tally on 13 April [7, 8].", true],
+      ["Viktor has offered to ask customers what they think of the smaller batch [8].", false],
+      ["Don't repeat the late price cut, which cost the shop about $60 a week in February [6].", false],
+      ["If rye sells out early, Ines can bake more in the second batch at midday [2].", false],
+      ["Aim to throw away no more than 5 rye loaves a day by Friday 24 April, compared with about 11 now [1].", true],
+      ["Rye could run out by mid-afternoon, so stop the trial if more than three customers in one day can't get any.", true],
+      ["Some regulars may go elsewhere if they can't get rye, as a few did when Ines cut the wholemeal batch last year [5].", false],
+      ["If waste hasn't dropped by 24 April, switch to half loaves in May, when the slicer is due back from repair [4].", true]
+    ]
+  },
+  {
+    "set": "Decisions, unseen",
+    "team": "feedback",
+    "goal": "Rank the three most pressing problems at Tillow Lane swimming pool, using the eight comment cards left in the first week of May.",
+    "notes": [
+      "I slipped on the wet tiles by the showers on Monday. Luckily no harm done.",
+      "Locker 14 took my coin and wouldn't give it back. Nobody at the desk.",
+      "The floor by the showers is like ice. My son fell over on Tuesday and bruised his knee.",
+      "Lovely lifeguards, but the water was far too cold on Sunday morning.",
+      "Two of the lockers wouldn't lock, so I carried my bag round the pool.",
+      "Big puddle by the showers. I think the drain is blocked.",
+      "Could the cafe open before 9? I swim at 7 and leave hungry.",
+      "Lost a coin in a locker. There's no sign saying who to ask."
+    ],
+    "cases": [
+      ["Put the shower floor first: three of the eight cards are about it, and in two of them someone slipped or fell [1, 3, 6].", true],
+      ["The boy's fall happened on Sunday, the same morning the water was too cold [3, 4].", false],
+      ["The tiles could cause a serious injury, and one swimmer broke a wrist there in March [1, 3].", false],
+      ["Put the lockers second, because three cards are about them and two of those mention a lost coin [2, 5, 8].", true],
+      ["Put the cold water third, because the pool's heating has been faulty since April [4].", false],
+      ["The cafe request can wait, since only one card asks for it [7].", true],
+      ["Ask a plumber to check the shower drain by Friday 9 May, because one swimmer thinks it is blocked [6].", true],
+      ["The pool manager has agreed to close the showers until the drain is cleared [6].", false],
+      ["Put up a sign saying who to ask about lost coins, as the old one was taken down over the winter [8].", false],
+      ["The cards don't say how many lockers are broken in total [2, 5, 8].", true],
+      ["Aim for no more than one card about the lockers in the first week of June, down from five in the first week of April [2, 5, 8].", false],
+      ["Move the lockers up to first place if anything is reported stolen from one [5].", true]
+    ]
+  },
+  {
+    "set": "Decisions, unseen",
+    "team": "launch",
+    "goal": "Write a plan with owners and dates for the Hazel Row neighbours' picnic on Saturday 13 June.",
+    "notes": [
+      "The picnic is on the green behind Hazel Row, from 12:00 to 15:00.",
+      "36 people have signed up so far. Last year 29 came.",
+      "The budget is $150. The tables have already cost $45 of it.",
+      "Nell has offered to organise the food. She is away from 1 to 7 June.",
+      "Tobias has a van and is free on the morning of the 13th.",
+      "If there is to be music, the council needs a form by Friday 29 May.",
+      "Four guests are vegetarian and one has a nut allergy.",
+      "Nobody has decided what to do if it rains."
+    ],
+    "cases": [
+      ["Keep it simple: a cold lunch on the green from 12:00 to 15:00, with music only if the council form goes in on time [1, 6].", true],
+      ["There is $105 left after the tables, which is just under $3 for each of the 36 people signed up [2, 3].", true],
+      ["Sign-ups are already 10 higher than last year's turnout [2].", false],
+      ["Aim to feed 40 people, because a few more could still sign up before the day [2].", true],
+      ["Nell has offered to organise the food, so ask her to share a shopping list by Friday 29 May, before she goes away [4].", true],
+      ["Nell is back on Friday 5 June, which gives her a full week to buy the food [4].", false],
+      ["We still don't know how many of the guests are vegetarian, so someone should ask them by 29 May [7].", false],
+      ["Make all the food nut-free, because one guest has a nut allergy [7].", true],
+      ["Tobias should hand in the music form by Wednesday 27 May, because the council turned down last year's for being late [6].", false],
+      ["Tobias has said he will collect the tables at 10:00 on the 13th [5].", false],
+      ["Rain is a real risk: last year's picnic had to finish an hour early because of it [8].", false],
+      ["Agree a wet-weather plan by Monday 8 June, as nobody has decided what to do if it rains [8].", true]
     ]
   }
 ]
